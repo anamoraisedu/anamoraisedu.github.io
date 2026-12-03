@@ -454,6 +454,19 @@
   .faisca{position:fixed; width:9px;height:9px;border-radius:2px; pointer-events:none; z-index:90}
 
   .aula-corpo{padding:1.2rem 1.3rem 1.5rem}
+  /* notas de rodapé (ABNT NBR 10520:2023) */
+  sup.nr{font-size:.68em; line-height:0; vertical-align:super; margin-left:.08em}
+  sup.nr a{color:var(--c,#F2682A); font-weight:800; text-decoration:none; padding:0 .12em}
+  sup.nr a:hover,sup.nr a:focus-visible{text-decoration:underline}
+  .notas{margin-top:1.4rem; padding-top:.9rem; border-top:1px solid var(--line)}
+  .notas h4{font-family:Fredoka; font-size:.76rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--ink-3); margin:0 0 .5rem}
+  .notas ol{margin:0; padding-left:1.3rem; display:grid; gap:.45rem}
+  .notas li{font-size:.76rem; line-height:1.45; color:var(--ink-3); font-weight:600; scroll-margin-top:1rem}
+  .notas li::marker{color:var(--ink-2); font-weight:800}
+  .notas li a{color:inherit; text-decoration:underline; text-underline-offset:2px; word-break:break-word}
+  .notas li.pisca{animation:pisca 1.6s}
+  @keyframes pisca{0%,40%{background:rgba(255,194,51,.22)}100%{background:transparent}}
   .aula-corpo > p{margin:0 0 1rem; color:var(--ink-2); font-weight:600; max-width:62ch}
   .camadas{display:grid; gap:.7rem}
   @media (min-width:700px){ .camadas{grid-template-columns:1fr 1fr} }
@@ -870,15 +883,19 @@
    Tudo aqui é história verificada — ver pendências no roteiro.
    ────────────────────────────────────────────────────────────── */
 
+var NOTAS_C1 = ["CHILE. Instituto Nacional de Estadísticas. <strong>Censo 2024</strong>: aumenta la escolaridad a 12,1 años, superando el umbral de educación obligatoria en Chile. Santiago: INE, 30 jun. 2025. Disponível em: <a href=\"https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/06/30/censo-2024-aumenta-la-escolaridad-a-12-1-años-superando-el-umbral-de-educación-obligatoria-en-chile\" target=\"_blank\" rel=\"noopener\">https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/06/30/censo-2024-aumenta-la-escolaridad-a-12-1-años-superando-el-umbral-de-educación-obligatoria-en-chile</a>. Acesso em: 3 dez. 2026. O censo pergunta pelos onze povos reconhecidos. Sobre os reconhecimentos mais recentes — diaguita (2006), chango (2020) e selk’nam (2023) —, ver DE LA MAZA, Francisca; CAMPOS, Luis. Reconocimiento tardío: incidencia en la política indígena de “nuevos” pueblos y territorios indígenas. <strong>Antropologías del Sur</strong>, Santiago, v. 11, n. 21, p. 145-166, 2024. Disponível em: <a href=\"https://revistas.academia.cl/index.php/rantros/article/view/2671\" target=\"_blank\" rel=\"noopener\">https://revistas.academia.cl/index.php/rantros/article/view/2671</a>. Acesso em: 3 dez. 2026.", "LA FAMILIA mapuche (1536-1900). In: MEMORIA CHILENA. Santiago: Biblioteca Nacional de Chile, [20--]. Disponível em: <a href=\"https://www.memoriachilena.gob.cl/602/w3-article-689.html\" target=\"_blank\" rel=\"noopener\">https://www.memoriachilena.gob.cl/602/w3-article-689.html</a>. Acesso em: 3 dez. 2026.", "ORTIZ AGUILERA, Carlos. El liderazgo indígena en la Araucanía del siglo XVI. <strong>Tiempo y Espacio</strong>, Chillán, n. 40, p. 34-52, 2018. Disponível em: <a href=\"https://revistas.ubiobio.cl/index.php/TYE/article/download/3914/3665/21731\" target=\"_blank\" rel=\"noopener\">https://revistas.ubiobio.cl/index.php/TYE/article/download/3914/3665/21731</a>. Acesso em: 3 dez. 2026. O autor observa que a palavra <em>toqui</em> só aparece nas fontes espanholas a partir do fim do século XVI, e que a liderança vinha do prestígio, não de um cargo fixo (p. 34-35, 39).", "ERCILLA Y ZÚÑIGA, Alonso de. <strong>La Araucana</strong>. Salamanca: Domingo de Portonariis, 1574. Canto I. Disponível em: <a href=\"http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0005035.pdf\" target=\"_blank\" rel=\"noopener\">http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0005035.pdf</a>. Acesso em: 3 dez. 2026. Ercilla lutou do lado espanhol: é a visão de quem veio conquistar.", "ZÚÑIGA, Fernando. <strong>Mapudungun</strong>: el habla mapuche. Santiago de Chile: Centro de Estudios Públicos, 2006. p. 29, 44. Disponível em: <a href=\"https://static.cepchile.cl/uploads/cepchile/2022/09/libro_Mapudungun_Fernando-Zuniga.pdf\" target=\"_blank\" rel=\"noopener\">https://static.cepchile.cl/uploads/cepchile/2022/09/libro_Mapudungun_Fernando-Zuniga.pdf</a>. Acesso em: 3 dez. 2026.", "DURÁN, Víctor Alberto <em>et al</em>. Apropiación y control estatal de ambientes de altura en el extremo meridional del Tawantinsuyu. <strong>Estudios Atacameños</strong>, San Pedro de Atacama, v. 67, e4353, 2021. Disponível em: <a href=\"https://estudiosatacamenos.ucn.cl/index.php/estudios-atacamenos/article/view/4353\" target=\"_blank\" rel=\"noopener\">https://estudiosatacamenos.ucn.cl/index.php/estudios-atacamenos/article/view/4353</a>. Acesso em: 3 dez. 2026. Se a batalha do Maule foi o que deteve os incas é discutido; ver SILVA GALDAMES, Osvaldo. ¿Detuvo la batalla del Maule la expansión inca hacia el sur de Chile? <strong>Cuadernos de Historia</strong>, Santiago, n. 3, p. 7-25, jul. 1983. Disponível em: <a href=\"https://revistaschilenas.uchile.cl/handle/2250/39749\" target=\"_blank\" rel=\"noopener\">https://revistaschilenas.uchile.cl/handle/2250/39749</a>. Acesso em: 3 dez. 2026."];
+var NOTAS_C2 = ["FUNDACIÓN de Santiago. In: MEMORIA CHILENA. Santiago: Biblioteca Nacional de Chile, [20--]. Disponível em: <a href=\"https://www.memoriachilena.gob.cl/602/w3-article-634.html\" target=\"_blank\" rel=\"noopener\">https://www.memoriachilena.gob.cl/602/w3-article-634.html</a>. Acesso em: 3 dez. 2026.", "VALDIVIA, Pedro de. Al Emperador Carlos V, La Serena, 4 de septiembre de 1545. In: VALDIVIA, Pedro de. <strong>Cartas de relación de la conquista de Chile</strong>. Edición crítica de Mario Ferreccio Podestá. Santiago: Universitaria, 1992. p. 30. Disponível em: <a href=\"http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0000801.pdf\" target=\"_blank\" rel=\"noopener\">http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0000801.pdf</a>. Acesso em: 3 dez. 2026. É a versão do conquistador: Valdivia não nomeia Michimalonco e atribui a sobrevivência da cidade à proteção do apóstolo Santiago.", "EL TOQUI Lautaro (ca. 1534-1557). In: MEMORIA CHILENA. Santiago: Biblioteca Nacional de Chile, [20--]. Disponível em: <a href=\"https://www.memoriachilena.gob.cl/602/w3-article-721.html\" target=\"_blank\" rel=\"noopener\">https://www.memoriachilena.gob.cl/602/w3-article-721.html</a>. Acesso em: 3 dez. 2026.", "BATALLA de Tucapel. In: MEMORIA CHILENA. Santiago: Biblioteca Nacional de Chile, [20--]. Disponível em: <a href=\"https://www.memoriachilena.gob.cl/602/w3-article-95492.html\" target=\"_blank\" rel=\"noopener\">https://www.memoriachilena.gob.cl/602/w3-article-95492.html</a>. Acesso em: 3 dez. 2026.", "TÉLLEZ LÚGARO, Eduardo; SILVA GALDAMES, Osvaldo; GONZÁLEZ LABRA, Cristián. La fundación de la frontera hispano-mapuche en el Biobío de orden del Rey: 1612. <strong>Cuadernos de Historia</strong>, Santiago, n. 52, p. 265-274, jun. 2020. Disponível em: <a href=\"https://revistaschilenas.uchile.cl/handle/2250/136514\" target=\"_blank\" rel=\"noopener\">https://revistaschilenas.uchile.cl/handle/2250/136514</a>. Acesso em: 3 dez. 2026.", "ORTIZ AGUILERA, Carlos. El parlamento de Quilín del año 1641: una aproximación a las relaciones interlinajes a partir de la vida fronteriza. <strong>Cuadernos de Historia</strong>, Santiago, n. 42, p. 7-31, jun. 2015. Disponível em: <a href=\"https://revistaschilenas.uchile.cl/handle/2250/39367\" target=\"_blank\" rel=\"noopener\">https://revistaschilenas.uchile.cl/handle/2250/39367</a>. Acesso em: 3 dez. 2026. Para o relato espanhol do encontro, ver GOICOVICH, Francis. Un testimonio inédito y (casi) desconocido de las Paces de Quillín, 1641. <strong>Cuadernos de Historia</strong>, Santiago, n. 56, p. 387-427, jun. 2022. Disponível em: <a href=\"https://revistaschilenas.uchile.cl/handle/2250/188508\" target=\"_blank\" rel=\"noopener\">https://revistaschilenas.uchile.cl/handle/2250/188508</a>. Acesso em: 3 dez. 2026.", "OCUPACIÓN militar y colonización de la Araucanía (1851-1883). In: MEMORIA CHILENA. Santiago: Biblioteca Nacional de Chile, [20--]. Disponível em: <a href=\"https://www.memoriachilena.gob.cl/602/w3-article-3630.html\" target=\"_blank\" rel=\"noopener\">https://www.memoriachilena.gob.cl/602/w3-article-3630.html</a>. Acesso em: 3 dez. 2026.", "NAHUELPAN MORENO, Héctor Javier; ANTIMIL CANIUPAN, Jaime. Colonialismo republicano, violencia y subordinación racial mapuche en Chile durante el siglo XX. <strong>HiSTOReLo</strong>: Revista de Historia Regional y Local, Medellín, v. 11, n. 21, p. 211-248, 2019. Disponível em: <a href=\"https://revistas.unal.edu.co/index.php/historelo/article/view/71500\" target=\"_blank\" rel=\"noopener\">https://revistas.unal.edu.co/index.php/historelo/article/view/71500</a>. Acesso em: 3 dez. 2026. Autoria mapuche.", "VILLALOBOS R., Sergio. <strong>Vida fronteriza en la Araucanía</strong>: el mito de la Guerra de Arauco. Santiago: Andrés Bello, 1995. p. 117. Disponível em: <a href=\"http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0008869.pdf\" target=\"_blank\" rel=\"noopener\">http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0008869.pdf</a>. Acesso em: 3 dez. 2026. É a principal voz da historiografia tradicional sobre a fronteira.", "BARROS ARANA, Diego <em>apud</em> PINTO RODRÍGUEZ, Jorge. El conflicto Estado-Pueblo Mapuche, 1900-1960. <strong>Universum</strong>, Talca, v. 1, n. 27, p. 167-189, 2012. p. 188. Disponível em: <a href=\"https://www.redalyc.org/pdf/650/65027771009.pdf\" target=\"_blank\" rel=\"noopener\">https://www.redalyc.org/pdf/650/65027771009.pdf</a>. Acesso em: 3 dez. 2026."];
+var NOTAS_C3 = ["LENZ, Rodolfo. <strong>Diccionario etimológico de las voces chilenas derivadas de lenguas indígenas americanas</strong>. Edición dirigida por Mario Ferreccio Podestá. Santiago: Universidad de Chile, [19--]. Verbete 90. Disponível em: <a href=\"http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0038306.pdf\" target=\"_blank\" rel=\"noopener\">http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0038306.pdf</a>. Acesso em: 3 dez. 2026. Publicado originalmente entre 1905 e 1910.", "LENZ, [19--], verbetes 478 e 597. Lenz registra que a planta exata chamada <em>achupalla</em> é difícil de identificar.", "MESTIZOS, inquilinos y vagabundos en Chile colonial. In: MEMORIA CHILENA. Santiago: Biblioteca Nacional de Chile, [20--]. Disponível em: <a href=\"https://www.memoriachilena.gob.cl/602/w3-article-3613.html\" target=\"_blank\" rel=\"noopener\">https://www.memoriachilena.gob.cl/602/w3-article-3613.html</a>. Acesso em: 3 dez. 2026. Ver também GÓNGORA, Mario. <strong>Origen de los inquilinos de Chile Central</strong>. Santiago de Chile: Universidad de Chile, 1960. Disponível em: <a href=\"http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0001547.pdf\" target=\"_blank\" rel=\"noopener\">http://www.memoriachilena.gob.cl/archivos2/pdfs/MC0001547.pdf</a>. Acesso em: 3 dez. 2026.", "SPOONER, David M. <em>et al</em>. A single domestication for potato based on multilocus amplified fragment length polymorphism genotyping. <strong>Proceedings of the National Academy of Sciences of the United States of America</strong>, Washington, v. 102, n. 41, p. 14694-14699, 2005. Disponível em: <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC1253605\" target=\"_blank\" rel=\"noopener\">https://pmc.ncbi.nlm.nih.gov/articles/PMC1253605</a>. Acesso em: 3 dez. 2026.", "CHILE. Instituto Nacional de Estadísticas. <strong>Primeros resultados del Censo 2024</strong>: 18.480.432 personas fueron censadas en Chile. Santiago: INE, 27 mar. 2025. Disponível em: <a href=\"https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/03/27/primeros-resultados-del-censo-2024-18.480.432-personas-fueron-censadas-en-chile-manteni%C3%A9ndose-la-tendencia-de-envejecimiento-de-la-poblaci%C3%B3n\" target=\"_blank\" rel=\"noopener\">https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/03/27/primeros-resultados-del-censo-2024-18.480.432-personas-fueron-censadas-en-chile-manteni%C3%A9ndose-la-tendencia-de-envejecimiento-de-la-poblaci%C3%B3n</a>. Acesso em: 3 dez. 2026.", "CHILE. Instituto Nacional de Estadísticas. <strong>Censo 2024</strong>: aumenta la escolaridad a 12,1 años, superando el umbral de educación obligatoria en Chile. Santiago: INE, 30 jun. 2025. Disponível em: <a href=\"https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/06/30/censo-2024-aumenta-la-escolaridad-a-12-1-años-superando-el-umbral-de-educación-obligatoria-en-chile\" target=\"_blank\" rel=\"noopener\">https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/06/30/censo-2024-aumenta-la-escolaridad-a-12-1-años-superando-el-umbral-de-educación-obligatoria-en-chile</a>. Acesso em: 3 dez. 2026. Os dados de imigração estão em: CHILE. Instituto Nacional de Estadísticas. <strong>INE publica documento de caracterización sociodemográfica de la población inmigrante internacional</strong>. Santiago: INE, 30 out. 2026. Disponível em: <a href=\"https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/10/30/ine-publica-documento-de-caracterizaci%C3%B3n-sociodemogr%C3%A1fica-de-la-poblaci%C3%B3n-inmigrante-internacional\" target=\"_blank\" rel=\"noopener\">https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/10/30/ine-publica-documento-de-caracterizaci%C3%B3n-sociodemogr%C3%A1fica-de-la-poblaci%C3%B3n-inmigrante-internacional</a>. Acesso em: 3 dez. 2026."];
 var CONTEXTO = [
 { id:'c1', tag:'Antes da chegada dos europeus', cor:'var(--andino)', ico:'bussola',
   h:'Como conquistar um território sem capital?',
   sub:'O Chile antes de 1541',
   res:'Os mapuche não tinham capital, rei nem Estado central. Parece um detalhe de antropologia — e foi o que tornou impossível vencê-los do jeito que a Espanha vencera astecas e incas.',
+  notas:NOTAS_C1,
   pontos:[
   { k:'ori', t:'Quem vivia aqui',
-    r:'Nove povos, do altiplano ao fim do mundo, cada um com o modo de vida que o seu clima permitia.',
-    d:'Aymara e likan antai no deserto do norte. Diaguitas nos vales. Changos pescando no litoral. Picunche no vale central, onde hoje é Santiago. Mapuche e huilliche no centro-sul. Chonos e kawésqar navegando os canais. Selk’nam, yagán e aónikenk no frio do extremo sul. E os rapa nui, a 3.700 km da costa, no meio do Pacífico.',
+    r:'Onze povos reconhecidos hoje, do altiplano ao fim do mundo, cada um com o modo de vida que o seu clima permitia.',
+    d:'Aymara, quechua, lickanantay e colla no deserto e no altiplano do norte. Diaguitas nos vales. Changos pescando no litoral. Mapuche do vale central ao sul — os picunche, onde hoje é Santiago, e os huilliche, mais abaixo. Kawésqar navegando os canais. Selk’nam e yagán no frio do extremo sul. E os rapa nui, a 3.700 km da costa, no meio do Pacífico. São os onze povos que o Estado chileno reconhece hoje — os três últimos só entraram na lista entre 2006 e 2023.{1}',
     q:'Por que povos tão diferentes dividiam um país só?',
     a:'Porque vieram de lugares diferentes do mundo',
     b:'Porque o Chile tem climas muito diferentes entre si',
@@ -887,7 +904,7 @@ var CONTEXTO = [
     quase:'Não vieram de lugares diferentes: são povos aparentados, que se diferenciaram aqui. O que os separou foi o clima — são 4.300 km entre o deserto e o gelo.' },
   { k:'cul', t:'A organização',
     r:'A unidade era o lof, uma comunidade de famílias. Não havia pirâmide para derrubar.',
-    d:'Cada lof tinha um lonko à frente. Em tempo de guerra, as comunidades escolhiam um toqui, chefe militar — e ele comandava só aquela guerra. Terminado o conflito, o poder voltava para os lof. Era uma estrutura horizontal, pensada para não depender de um centro.',
+    d:'Cada lof tinha um lonko à frente. Em tempo de guerra, as comunidades escolhiam um toqui, chefe militar — e ele comandava só aquela guerra. Terminado o conflito, o poder voltava para os lof. Era uma estrutura horizontal, pensada para não depender de um centro.{2}{3} Os espanhóis notaram — e escreveram como quem se espanta: um povo “que no ha sido por rey jamás regida”, nas palavras do soldado-poeta Alonso de Ercilla.{4}',
     q:'A Espanha derrubou astecas e incas tomando a capital e capturando o imperador. Por que isso não funcionou aqui?',
     a:'Porque não havia capital nem imperador para tomar',
     b:'Porque os mapuche tinham armas melhores',
@@ -896,7 +913,7 @@ var CONTEXTO = [
     quase:'As armas eram muito inferiores às espanholas no começo: sem cavalo, sem ferro, sem pólvora. A vantagem era organizacional, não tecnológica.' },
   { k:'lin', t:'A fala da terra',
     r:'Mapudungun = mapu (terra) + dungun (fala). Mapuche = gente da terra.',
-    d:'O nome do povo e o nome da língua carregam a mesma raiz do chão onde vivem. Não é coincidência poética: é como eles se definem. Guarde a palavra — daqui a duas aulas ela reaparece dentro do espanhol que qualquer chileno fala hoje, sem perceber.',
+    d:'O nome do povo e o nome da língua carregam a mesma raiz do chão onde vivem. Não é coincidência poética: é como eles se definem. Guarde a palavra — daqui a duas aulas ela reaparece dentro do espanhol que qualquer chileno fala hoje, sem perceber.{5}',
     q:'O que "mapuche" quer dizer?',
     a:'Gente da terra',
     b:'Guerreiros do sul',
@@ -905,7 +922,7 @@ var CONTEXTO = [
     quase:'"Guerreiros" foi como os espanhóis passaram a descrevê-los, não como eles se nomeiam. O nome próprio fala de terra, não de guerra.' },
   { k:'geo', t:'O limite do maior império',
     r:'O império inca chegou ao vale central vindo do norte — e parou.',
-    d:'O Tawantinsuyu foi o maior império da América, com estradas que cruzavam milhares de quilômetros. Alcançou o Chile central com presença administrativa e caminho. Mais ao sul, não passou. Santiago não foi a primeira cidade projetada nesta bacia.',
+    d:'O Tawantinsuyu foi o maior império da América, com estradas que cruzavam milhares de quilômetros. Alcançou o Chile central com presença administrativa e caminho: controlou de fato até os rios Maipo e Cachapoal, e daí até o Maule a fronteira oscilava. Mais ao sul, não passou.{6} Santiago não foi a primeira cidade projetada nesta bacia.',
     q:'O que o avanço inca mostra sobre a resistência que os espanhóis encontrariam?',
     a:'Que ela já havia travado um império antes',
     b:'Que os incas eram aliados dos mapuche',
@@ -917,10 +934,11 @@ var CONTEXTO = [
   h:'Por que a conquista do Chile levou 342 anos?',
   sub:'De 1541 a 1883',
   res:'Mais tempo do que separa o Brasil da sua independência. E quem fechou a conta no fim não foi a Espanha.',
+  notas:NOTAS_C2,
   pontos:[
   { k:'cul', t:'Duas datas em 1541',
     r:'Santiago é fundada em fevereiro e queimada em setembro.',
-    d:'Pedro de Valdivia funda a cidade em 12 de fevereiro de 1541. Em 11 de setembro do mesmo ano — cinco meses depois — o toqui Michimalonco reúne os povos do Aconcágua, do Mapocho e do Cachapoal e queima Santiago inteira. A cidade é reconstruída do zero.',
+    d:'Pedro de Valdivia funda a cidade em 12 de fevereiro de 1541. Em 11 de setembro do mesmo ano — cinco meses depois — o toqui Michimalonco reúne os povos do Aconcágua, do Mapocho e do Cachapoal e queima Santiago inteira. A cidade é reconstruída do zero.{1} O próprio Valdivia, em carta ao imperador, contou o estrago: “quemaron toda la cibdad y comida y la ropa y cuanta hacienda teníamos”.{2}',
     q:'Por que a segunda data quase nunca aparece nos livros?',
     a:'Porque foi um episódio pequeno, sem importância',
     b:'Porque fundações são contadas como começos, não como disputas',
@@ -929,7 +947,7 @@ var CONTEXTO = [
     quase:'Pequeno não foi: a cidade foi destruída quase por completo e teve que ser erguida outra vez. O que o apaga não é o tamanho, é o incômodo.' },
   { k:'ori', t:'Lautaro',
     r:'Serviu no acampamento espanhol, aprendeu o cavalo, e em 1553 ajudou a derrotar Valdivia em Tucapel.',
-    d:'O cavalo não existia na América antes dos europeus, e era a maior vantagem militar espanhola. Lautaro viu de perto como o animal funcionava e como lutava quem o montava. Levou esse conhecimento de volta. Na batalha de Tucapel, em 1553, Pedro de Valdivia é morto.',
+    d:'O cavalo não existia na América antes dos europeus, e era a maior vantagem militar espanhola. Lautaro viu de perto como o animal funcionava e como lutava quem o montava. Levou esse conhecimento de volta.{3} Na batalha de Tucapel, em dezembro de 1553, Pedro de Valdivia é capturado e morto.{4}',
     q:'O que a história de Lautaro mostra sobre a resistência mapuche?',
     a:'Que foi coragem, mas sem estratégia',
     b:'Que foi também aprendizado técnico, usado contra quem ensinou',
@@ -938,7 +956,7 @@ var CONTEXTO = [
     quase:'Houve estratégia, e sofisticada: adaptação de táticas, uso do terreno e do próprio cavalo europeu. Reduzir a bravura é apagar a inteligência.' },
   { k:'geo', t:'A fronteira do Biobío',
     r:'Em 1641 a Espanha assina um tratado: ao sul do rio, ela não manda.',
-    d:'Depois de quase cem anos de Guerra de Arauco, espanhóis e mapuche se encontram à beira do rio Quillén, em 6 de janeiro de 1641. É o Parlamento de Quilín. A Coroa reconhece a liberdade mapuche em seu território e o Biobío vira fronteira. A linha atravessa o resto do período colonial.',
+    d:'Uma ordem do rei já tinha fixado a fronteira no Biobío em 1612.{5} Depois de quase cem anos de Guerra de Arauco, espanhóis e mapuche se encontram à beira do rio Quillén, em 6 de janeiro de 1641. É o Parlamento de Quilín. A Coroa reconhece a liberdade mapuche em seu território e confirma o Biobío como fronteira.{6} A linha atravessa o resto do período colonial.',
     q:'O que aconteceu com essa fronteira quando o Chile ficou independente, em 1818?',
     a:'Continuou exatamente onde estava',
     b:'Foi desfeita no mesmo ano',
@@ -947,7 +965,7 @@ var CONTEXTO = [
     quase:'Não foi desfeita em 1818. Ela só cai entre 1861 e 1883, mais de quarenta anos depois da independência — e não pelas mãos da Espanha.' },
   { k:'lin', t:'A palavra escolhida',
     r:'1861–1883: o Chile independente ocupa o território. Chamaram de "Pacificação".',
-    d:'Campanhas militares, uma linha de fortes avançando, e a transferência forçada das comunidades para áreas pequenas chamadas reduções. Trezentos anos de fronteira reconhecida terminam em pouco mais de vinte anos. O nome oficial do processo entrou para a história como "Pacificação da Araucanía".',
+    d:'Campanhas militares, uma linha de fortes avançando, e a transferência forçada das comunidades para áreas pequenas chamadas reduções. Trezentos anos de fronteira reconhecida terminam em pouco mais de vinte anos. O nome oficial do processo entrou para a história como "Pacificação da Araucanía".{7} Historiadores mapuche chamam o mesmo período de colonialismo: terra tomada e comunidades confinadas em reduções.{8} A historiografia tradicional, com Sergio Villalobos, enfatiza a convivência na fronteira, que teria pesado mais que as armas.{9} No século XIX, o historiador Diego Barros Arana resumia a lógica oficial numa frase: “indios malos en tierras buenas”.{10}',
     q:'O que a palavra "pacificação" faz com a história?',
     a:'Descreve o que aconteceu com precisão',
     b:'Sugere que havia desordem e que alguém trouxe a paz',
@@ -959,10 +977,11 @@ var CONTEXTO = [
   h:'O que sobrou de cada lado dentro do Chile?',
   sub:'Língua, costume, mesa e gente',
   res:'Não existe um Chile indígena e um Chile espanhol. Existe o resultado do encontro entre os dois — e é ele que está na boca, na mesa e no chapéu de quem mora lá hoje.',
+  notas:NOTAS_C3,
   pontos:[
   { k:'lin', t:'Cahuín',
-    r:'Era a reunião da comunidade em mapudungun. No espanhol chileno, virou "fofoca".',
-    d:'Kawiñ, em mapudungun, era o encontro de todo mundo: a festa coletiva, a assembleia. A palavra atravessou para o espanhol chileno e hoje significa intriga, mexerico. Quem gosta de falar da vida alheia é cahuinero.',
+    r:'Era a festa da comunidade em mapudungun. No espanhol chileno, virou "fofoca".',
+    d:'Kawiñ, em mapudungun, era o encontro de todo mundo: a festa coletiva, a reunião para beber e conversar. A palavra atravessou para o espanhol chileno e foi mudando de sentido. No começo do século XX, um dicionário já registrava que “andar en cahuines” era estar metido em enredos.{1} Hoje significa intriga, mexerico. Quem gosta de falar da vida alheia é cahuinero.',
     q:'O que essa mudança de sentido revela?',
     a:'Que a palavra simplesmente mudou com o tempo, por acaso',
     b:'Que uma língua também pode ser colonizada por dentro',
@@ -970,17 +989,17 @@ var CONTEXTO = [
     porque:'O que uma cultura chamava de "encontro", a outra passou a chamar de "mexerico". A palavra sobreviveu, mas foi rebaixada. Apagar não é a única forma de dominar uma língua: ressignificar também é.',
     quase:'Palavras mudam com o tempo, é verdade — mas aqui a direção não é neutra. O sentido coletivo virou pejorativo, e isso tem a ver com quem passou a ter o poder de nomear.' },
   { k:'cul', t:'A chupalla',
-    r:'O chapéu do huaso, símbolo da chilenidade, tem nome mapudungun.',
-    d:'Procure "Chile" numa imagem e você vai achar um huaso: o homem do campo das festas nacionais, da cueca, do rodeio. O chapéu dele se chama chupalla, do mapudungun achupalla — o nome da planta com que era trançado. E o huaso não surgiu do nada: é o que sobrou da hacienda e do inquilinaje, o trabalhador que morava na terra do patrão e pagava com trabalho.',
+    r:'O chapéu do huaso, símbolo da chilenidade, tem nome indígena.',
+    d:'Procure "Chile" numa imagem e você vai achar um huaso: o homem do campo das festas nacionais, da cueca, do rodeio. O chapéu dele se chama chupalla, de achupalla — palavra quéchua e aimará para as plantas de folhas fibrosas com que era trançado. Até "huaso" vem do quéchua: huasu, homem do campo.{2} E o huaso não surgiu do nada: é o que sobrou da hacienda e do inquilinaje, o trabalhador que morava na terra do patrão e pagava com trabalho.{3}',
     q:'O que a chupalla ensina sobre símbolos nacionais?',
     a:'Que o emblema do país é mestiço até no nome do chapéu',
     b:'Que o huaso é de origem puramente espanhola',
     ok:'a',
     porque:'O símbolo mais "chileno" que existe carrega uma palavra indígena na cabeça — literalmente. Separar o Chile em dois é impossível: ele já nasceu misturado, inclusive no que considera mais seu.',
-    quase:'De puramente espanhol não tem nada: o nome do chapéu é mapudungun e a planta é daqui. É justamente a mistura que faz o símbolo funcionar.' },
+    quase:'De puramente espanhol não tem nada: o nome do chapéu e o do próprio huaso vêm de línguas andinas, e a planta é daqui. É justamente a mistura que faz o símbolo funcionar.' },
   { k:'geo', t:'A mesa',
     r:'Batata, milho e feijão daqui. Trigo, uva e porco de lá. A empanada é a soma literal.',
-    d:'A batata foi domesticada nos Andes e hoje é um dos alimentos mais cultivados do planeta — saiu daqui para o mundo. Milho, feijão, merkén, curanto e pebre também são daqui. Trigo, uva, vinho e porco vieram com os espanhóis. E o prato mais chileno de todos junta os dois num bocado: massa europeia, recheio americano.',
+    d:'A batata foi domesticada nos Andes e hoje é um dos alimentos mais cultivados do planeta — saiu daqui para o mundo.{4} Milho, feijão, merkén, curanto e pebre também são daqui. Trigo, uva, vinho e porco vieram com os espanhóis. E o prato mais chileno de todos junta os dois num bocado: massa europeia, recheio americano.',
     q:'Qual é o jeito mais rápido de explicar mestiçagem a alguém?',
     a:'Mostrar uma empanada e dizer de onde vem cada parte',
     b:'Listar as datas da colonização',
@@ -989,7 +1008,7 @@ var CONTEXTO = [
     quase:'As datas importam e estão nas outras aulas — mas elas explicam o processo, não o resultado. Para ver o resultado, olhe o prato.' },
   { k:'ori', t:'Os dois 8,8%',
     r:'Mapuche: 1,6 milhão. Imigrantes: 1,6 milhão. Os dois são o Chile.',
-    d:'O Censo de 2024 contou 18.480.432 habitantes. Um milhão e seiscentas mil pessoas se declaram mapuche — 8,8%. E há um milhão e seiscentas mil pessoas imigrantes — também 8,8%, número que dobrou em sete anos, com venezuelanos à frente. Antes deles vieram alemães ao sul, croatas a Magallanes e cerca de meio milhão de palestinos: a maior comunidade palestina fora do Oriente Médio.',
+    d:'O Censo de 2024 contou 18.480.432 habitantes.{5} Um milhão e seiscentas mil pessoas se declaram mapuche — 8,8%. E há um milhão e seiscentas mil pessoas imigrantes — também 8,8%, número que dobrou em sete anos, com venezuelanos à frente.{6} Antes deles vieram alemães ao sul, croatas a Magallanes e cerca de meio milhão de palestinos: a maior comunidade palestina fora do Oriente Médio.',
     q:'O que a coincidência entre os dois números mostra?',
     a:'Que quem chegou primeiro e quem chegou ontem pesam igual na conta',
     b:'Que os imigrantes estão substituindo a população originária',
@@ -2079,7 +2098,7 @@ var AR_CURIOS = [
     {ic:'batata', x:430, y:500, c:'var(--valle)', q:'Daqui para o mundo', t:'A batata foi domesticada nos Andes. Hoje é o quarto alimento mais cultivado do planeta.'},
     {ic:'fala', x:616, y:500, c:'var(--sol)', q:'Palavra escondida', t:'"Pololo", namorado em chileno, vem do mapudungun — onde era o nome de um inseto que zumbe.'},
     {ic:'morro', x:470, y:330, c:'var(--cobre)', q:'Dois nomes', t:'O Cerro Santa Lucía se chamava Huelén: tristeza, em mapudungun. Os dois nomes ainda estão lá.'},
-    {ic:'rolo', x:880, y:380, c:'var(--andino)', q:'Um tratado', t:'Em 1641, no Parlamento de Quilín, a Espanha reconheceu o rio Biobío como fronteira. Ao sul dele, não mandava.'},
+    {ic:'rolo', x:880, y:380, c:'var(--andino)', q:'Um tratado', t:'Em 1641, no Parlamento de Quilín, a Espanha confirmou o rio Biobío como fronteira. Ao sul dele, não mandava.'},
     {ic:'barra', x:1020, y:290, c:'var(--cobre-2)', q:'Ainda hoje', t:'O Chile é o maior produtor de cobre do mundo. "O que sai daqui" não é uma pergunta sobre o passado.'},
     {ic:'condor', x:1120, y:200, c:'var(--pacifico)', q:'O nome dele', t:'Condor, em mapudungun, é mañke. O Andino carrega um nome que a língua tem.'},
     {ic:'gente', x:248, y:356, c:'var(--andino-2)', q:'Muita gente', t:'A maior comunidade palestina fora do Oriente Médio está no Chile: cerca de meio milhão de pessoas.'}
@@ -2221,6 +2240,17 @@ var AR_CURIOS = [
   var ICOP  = {geo:'morro', cul:'mesa', lin:'fala', ori:'camada'};
   var NOMES = {geo:'Geografia', cul:'Cultura', lin:'Língua', ori:'Povos originários'};
 
+  function notar(t){
+    return String(t).replace(/\{(\d+)\}/g, function(_, n){
+      return '<sup class="nr"><a href="#" data-nota="'+n+'" aria-label="Nota '+n+'">'+n+'</a></sup>';
+    });
+  }
+  function notasHtml(a){
+    if (!a.notas || !a.notas.length) return '';
+    return '<section class="notas" aria-label="Notas e fontes"><h4>Notas e fontes</h4><ol>'
+      + a.notas.map(function(n, i){ return '<li id="nota-'+(i+1)+'">'+n+'</li>'; }).join('')
+      + '</ol></section>';
+  }
   function abrir(a){
     ultimoFoco = document.activeElement;
     var f = FOTOS[a.id], tela;
@@ -2243,11 +2273,11 @@ var AR_CURIOS = [
         + '<button class="passo-cab" type="button">'
           + '<span class="bolinha">'+svgIco(ICOP[p.k],2.2)+'</span>'
           + '<span class="tx"><span class="tt">'+NOMES[p.k]+' · '+p.t+'</span>'
-          + '<span class="rr">'+p.r+'</span></span>'
+          + '<span class="rr">'+notar(p.r)+'</span></span>'
           + '<span class="tick">✓</span><span class="seta">›</span>'
         + '</button>'
         + '<div class="passo-corpo">'
-          + '<p class="fundo">'+p.d+'</p>'
+          + '<p class="fundo">'+notar(p.d)+'</p>'
           + '<div class="desafio">'
             + '<p class="pg">'+p.q+'</p>'
             + '<div class="ops">'
@@ -2270,7 +2300,7 @@ var AR_CURIOS = [
       + '<div class="tela">'+tela+'</div>'
       + '<div class="aula-corpo">'
       +   galeria(a.id)
-      +   '<p>'+a.res+'</p>'
+      +   '<p>'+notar(a.res)+'</p>'
       +   '<div class="barra-aula"><span class="t">Nesta aula</span><span class="q" id="q"></span>'
       +     '<span class="t" id="qn"></span></div>'
       +   passos
@@ -2283,7 +2313,18 @@ var AR_CURIOS = [
       +   '<div class="acoes" style="margin-top:1rem">'
       +     '<button class="bt vazado" id="voltar" type="button">← Voltar ao mapa</button>'
       +   '</div>'
+      +   notasHtml(a)
       + '</div>';
+
+    caixa.onclick = function(e){
+      var l = e.target.closest && e.target.closest('[data-nota]');
+      if (!l) return;
+      e.preventDefault(); e.stopPropagation();
+      var li = document.getElementById('nota-'+l.getAttribute('data-nota'));
+      if (!li) return;
+      li.scrollIntoView({behavior:'smooth', block:'center'});
+      li.classList.remove('pisca'); void li.offsetWidth; li.classList.add('pisca');
+    };
 
     cortina.classList.add('abre');
     document.body.style.overflow = 'hidden';

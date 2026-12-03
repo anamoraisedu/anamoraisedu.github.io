@@ -298,35 +298,6 @@
   .epgroup a:hover{background:#fff; border-color:var(--honey); transform:translateX(3px)}
 
 
-  /* ---------- mapa falado ---------- */
-  .mf{background:linear-gradient(170deg,#12304B,#0B1F33); color:#EAF4FB; border-block:1px solid #1D405E; position:relative; overflow:hidden}
-  .mf::before{content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
-    background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0); background-size:24px 24px}
-  .mf .wrap{position:relative}
-  .mf .eyebrow{color:#FFC233}
-  .mf h2{color:#FFFFFF}
-  .mf .lead{color:#B8D2E6}
-  .mf-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1.4rem,3vw,2.6rem); align-items:center}
-  @media (max-width:860px){ .mf-grid{grid-template-columns:1fr} }
-  .mf-texto p{color:#B8D2E6; margin-bottom:.9rem; max-width:60ch}
-  .mf-texto p strong{color:#FFFFFF}
-  .mf-selos{display:flex; flex-wrap:wrap; gap:.5rem; margin:1.3rem 0 1.6rem}
-  .mf-selos span{font-size:.84rem; font-weight:800; padding:.42rem .9rem; border-radius:100px;
-    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#DCEBF6}
-  .mf-cta{display:inline-flex; align-items:center; gap:.6rem; font-weight:800; font-size:1rem;
-    padding:.85rem 1.5rem; border-radius:100px; background:#F2682A; color:#fff;
-    box-shadow:0 12px 30px -12px rgba(242,104,42,.8); transition:transform .2s, filter .2s}
-  .mf-cta:hover{filter:brightness(1.08); transform:translateY(-2px)}
-  .mf-cta svg{width:19px;height:19px}
-  .mf-nota{display:block; margin-top:.7rem; font-size:.82rem; color:#7FA3BF; font-weight:700}
-  .mf-mapa{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); border-radius:26px; padding:1.3rem 1.4rem}
-  .mf-mapa h3{font-size:1.05rem; color:#fff; margin-bottom:.1rem}
-  .mf-mapa > p{font-size:.86rem; color:#8FB2CB; font-weight:700; margin-bottom:1rem}
-  .mf-lista{display:grid; gap:.55rem}
-  .mf-item{display:flex; align-items:center; gap:.75rem; font-size:.9rem; color:#CFE3F1; font-weight:700}
-  .mf-item b{flex:none; width:58px; text-align:right; font-family:"Fraunces",Georgia,serif; font-weight:600; color:#FFC233; font-size:.92rem}
-  .mf-item i{flex:none; width:10px;height:10px;border-radius:50%; background:var(--pt)}
-  .mf-item span{min-width:0}
 
   /* ---------- trajetória ---------- */
   .traj{border-block:1px solid var(--line)}
@@ -451,7 +422,7 @@
   .mf-lista{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.6rem}
   @media (max-width:760px){ .mf-lista{grid-template-columns:1fr} }
   .mf-item{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:1.1rem 1.2rem}
-  .mf-item b{display:block; font-family:"Fraunces"; font-weight:600; font-size:1.02rem; margin-bottom:.2rem}
+  .mf-item b{display:block; font-family:"Fraunces"; font-weight:600; font-size:1.02rem; margin-bottom:.2rem; color:var(--honey-2)}
   .mf-item p{margin:0; font-size:.88rem; color:var(--ink-soft)}
 
   /* ---------- contato ---------- */

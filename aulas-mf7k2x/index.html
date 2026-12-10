@@ -138,7 +138,7 @@
     border:2px dashed var(--line); background:var(--card); color:var(--ink-2); border-radius:100px;
     padding:.5rem 1.05rem .5rem .8rem; display:flex; align-items:center; gap:.5rem; transition:border-color .2s, color .2s, background .2s}
   .mus-prox{padding:.5rem .85rem; font-size:1.1rem; line-height:1}
-  .mus-prox[hidden]{display:none}
+  .mus-prox[hidden],.musica[hidden]{display:none}
   .mus-bt:hover,.mus-prox:hover{border-color:var(--cobre); color:var(--cobre)}
   .mus-bt:focus-visible,.mus-prox:focus-visible{outline:3px solid var(--cobre); outline-offset:2px}
   .mus-bt[aria-pressed="true"]{border-style:solid; border-color:var(--cobre); background:var(--cobre); color:#fff}
@@ -490,7 +490,8 @@
   .alem-cab{display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem .55rem; margin-bottom:.7rem}
   .alem-cab b{font-family:Fredoka; font-weight:600; font-size:1.15rem}
   .alem-cab span{font-size:.84rem; color:var(--ink-3); font-weight:700}
-  .alem-grade{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:.75rem}
+  .alem-grade{display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem}
+  @media (max-width:640px){ .alem-grade{grid-template-columns:1fr} }
   .tema{border:2px solid color-mix(in srgb,var(--tc) 30%, var(--line)); border-radius:22px;
     background:color-mix(in srgb,var(--tc) 6%, var(--card)); padding:1rem 1.05rem .95rem; display:flex; flex-direction:column}
   .tema-tag{display:inline-flex; align-items:center; gap:.35rem; align-self:flex-start;
@@ -2153,7 +2154,10 @@ var AR_CURIOS = [
         q:'Se o vento parasse de soprar por semanas, o que você imagina que aconteceria com os peixes da costa?' },
       { k:'veg', t:'Plantas de pedra e sal', fonte:FT_LUEBERT, ver:['isla-negra-costa'],
         d:'Na costa rochosa do Chile central cresce o matorral costeiro: arbustos baixos de folhas pequenas e duras, cactos e bromélias como o chagual (<i>Puya chilensis</i>), que lança uma haste de flor mais alta que uma pessoa. Folha pequena perde menos água, e planta baixa aguenta melhor o vento e o sal que vêm do mar.',
-        q:'No caminho até o mar, a vegetação é alta ou rente ao chão? O que o vento tem a ver com isso?' }],
+        q:'No caminho até o mar, a vegetação é alta ou rente ao chão? O que o vento tem a ver com isso?' },
+      { k:'pro', t:'As pedras que a onda esculpe', ver:['isla-negra-costa'],
+        d:'A onda bate na pedra milhares de vezes por dia. A água carrega areia e cascalho, que funcionam como lixa, e entra nas rachaduras até alargá-las. É a erosão marinha: devagar, ela arredonda as rochas e abre poças entre elas. Quando a maré baixa, essas poças viram pequenos aquários, com caranguejos, anêmonas e algas.',
+        q:'Por que as pedras da beira do mar costumam ser arredondadas, e as do alto de um morro, pontudas?' }],
     e2:[
       { k:'veg', t:'O bosque de folha dura', fonte:FT_LUEBERT,
         d:'Antes das parreiras, o vale era coberto pelo bosque esclerófilo: de <i>esclero</i>, duro, e <i>filo</i>, folha. Peumo, quillay, litre, boldo e espinho são árvores de folhas grossas e enceradas, feitas para atravessar o verão seco sem perder água. A casca do quillay faz espuma e foi usada por muito tempo para lavar roupa e cabelo. Hoje esse bosque sobrevive em pedaços, nos morros, entre plantações e cidades.',
@@ -2163,22 +2167,49 @@ var AR_CURIOS = [
         q:'Se os invernos ficarem mais quentes, o que pode acontecer com o calendário da vinha?' },
       { k:'nat', t:'Feito do que a terra dá', ver:['undurraga-museu'],
         d:'Cada objeto do museu começou como um material do lugar: fibra de planta, argila do chão, lã de animal. Antes da indústria, saber fazer um cesto era saber qual planta crescia perto do rio e em que época colher. Por isso um cesto também é um mapa do que crescia ao redor de quem o fez.',
-        q:'Escolha um objeto da sua casa. De que material ele é feito, e de onde veio esse material?' }],
+        q:'Escolha um objeto da sua casa. De que material ele é feito, e de onde veio esse material?' },
+      { k:'cli', t:'O vale entre duas cordilheiras', ver:['undurraga-parque'],
+        d:'O vale central fica espremido entre a Cordilheira da Costa, a oeste, e os Andes, a leste. A serra do litoral segura boa parte da umidade e da neblina que vêm do mar. Por isso, no vale, a diferença entre o calor da tarde e o frio da madrugada é bem maior do que na praia. Essa amplitude térmica é uma das razões de a uva daqui ser tão procurada.',
+        q:'Por que no vale faz mais calor à tarde e mais frio de madrugada do que no litoral?' }],
     c3:[
       { k:'veg', t:'Maqui', ver:['cl-sl-maqui'],
         d:'Na feira do Santa Lucía, o maqui aparece com placa em mapudungun, a língua de onde vem o nome. É um arbusto nativo do centro-sul do Chile, de frutinhas quase pretas. Para os mapuche, é alimento e remédio, e tem lugar nas cerimônias. Hoje o fruto é vendido no mundo todo como “superalimento”, mas o conhecimento sobre ele é muito mais antigo que o rótulo.',
-        q:'Quando um fruto conhecido por um povo vira produto vendido no mundo, quem deveria ganhar com isso?' }],
+        q:'Quando um fruto conhecido por um povo vira produto vendido no mundo, quem deveria ganhar com isso?' },
+      { k:'nat', t:'Um chapéu de palha', ver:['cl-sl-chupallas'],
+        d:'A chupalla é trançada com fibra vegetal. O nome vem da achupalla, planta de folhas fibrosas daqui, mas hoje muitas são feitas com palha de trigo, um cereal que chegou com os espanhóis. Até o material do chapéu é mestiço: nome de planta americana, palha de planta europeia, e a técnica de trançar passada de mão em mão no campo.',
+        q:'Olhe as chupallas no vídeo. Que outros objetos do dia a dia você conhece que são feitos de fibra de planta?' },
+      { k:'pro', t:'Merkén: o fogo que conserva',
+        d:'O merkén é um tempero mapuche: pimenta seca e defumada, moída com sal e, muitas vezes, sementes de coentro. Defumar e secar são técnicas antigas de conservar comida: sem água, fungos e bactérias quase não conseguem crescer. Antes da geladeira, era assim que o alimento da colheita durava até o inverno.',
+        q:'Que outros alimentos você conhece que duram mais porque foram secos, salgados ou defumados?' },
+      { k:'cli', t:'O clima põe a mesa',
+        d:'O Chile tem mais de 4.000 quilômetros de norte a sul, do deserto ao gelo. Por isso não existe uma só comida chilena. No norte seco, a quinoa e a carne de lhama, dos povos andinos. No centro mediterrâneo, o vinho e a empanada. No sul chuvoso de Chiloé, o curanto, cozido num buraco no chão com pedras quentes, frutos do mar, batata e carne.',
+        q:'Na sua região, que comida só existe por causa do clima e do que a terra dá ali?' }],
     e4:[
       { k:'cli', t:'Uma ilha de frescor', ver:['cl-sl-alto'],
         d:'Asfalto e concreto absorvem o sol de dia e devolvem o calor à noite. Por isso o centro de uma cidade costuma ser mais quente que os arredores: é a ilha de calor urbana. Um morro arborizado no meio do centro, com sombra e água nas fontes, faz o contrário e vira uma ilha de frescor. A sombra das árvores e a água que evapora das folhas resfriam o ar em volta.',
-        q:'Numa tarde de verão, onde estaria mais fresco: na avenida lá embaixo ou no alto do cerro? Por quê?' }],
+        q:'Numa tarde de verão, onde estaria mais fresco: na avenida lá embaixo ou no alto do cerro? Por quê?' },
+      { k:'veg', t:'Nativa ou trazida?',
+        d:'Quando o cerro virou passeio público, em 1872, o jardim seguiu o gosto europeu da época. Em muitos parques de Santiago, plantas e gramados vindos de longe precisam de rega constante. Já as nativas do vale central, como o quillay e o peumo, atravessam o verão seco quase sem água. Com a megasseca, escolher o que plantar numa cidade virou uma decisão sobre água.',
+        q:'As plantas da praça mais perto da sua casa são nativas da sua região? Como descobrir?' },
+      { k:'cli', t:'Os dias em que a cordilheira some',
+        d:'Em alguns dias de inverno, do alto do cerro não se vê a cordilheira: só uma faixa cinza. É a inversão térmica. Normalmente o ar perto do chão é mais quente e sobe, levando a poluição embora. No inverno, uma camada de ar frio fica presa embaixo de outra mais quente, como uma tampa, e a fumaça da cidade se acumula. Depois de uma chuva, o ar fica limpo e os Andes reaparecem.',
+        q:'Por que esse problema aparece no inverno e quase some no verão?' },
+      { k:'pro', t:'Vida que come pedra', ver:['cl-sl-gruta'],
+        d:'Olhe as pedras das grutas: manchas verdes, cinzentas ou alaranjadas podem ser liquens. Um líquen é uma parceria entre um fungo e uma alga. Ele é dos primeiros seres a viver na rocha nua e, devagar, ajuda a esfarelá-la, começando a formar solo. Muitos liquens também são sensíveis à poluição: onde o ar é muito sujo, eles somem.',
+        q:'Se os liquens desaparecem onde o ar é poluído, como eles poderiam ajudar a medir a qualidade do ar de uma cidade?' }],
     e42:[
       { k:'cli', t:'A linha da neve', ver:['cl-sl-cordilheira','cl-cord-cidade'],
         d:'Compare as fotos tiradas do mesmo cerro: numa, a cordilheira está branca; na outra, quase não há neve. A altitude a partir da qual a neve se acumula, a linha de neve, sobe e desce com as estações. Cada frente fria do inverno pinta a montanha de branco. No verão, a neve recua para os picos mais altos.',
         q:'Por que a neve dura mais nos picos do que nas encostas mais baixas?' },
       { k:'pro', t:'A montanha que guarda água', fonte:FT_GARREAUD,
         d:'A neve funciona como uma caixa-d’água: guarda a água que cai no inverno e a solta devagar, no derretimento da primavera e do verão, justamente quando quase não chove em Santiago. É essa água que enche o rio Maipo, de onde vem a maior parte do que a cidade consome. Desde 2010, o Chile central vive uma sequência de anos secos tão longa que os climatologistas a chamam de megasseca.',
-        q:'De onde vem a água da torneira da sua cidade? Um inverno seco lá longe chegaria até a sua casa?' }],
+        q:'De onde vem a água da torneira da sua cidade? Um inverno seco lá longe chegaria até a sua casa?' },
+      { k:'pro', t:'Quando a montanha desce', ver:['cl-cord-rua'],
+        d:'Santiago fica colada aos Andes, e os rios descem da montanha com muita inclinação. Numa chuva forte e quente, que derrete a neve e encharca as encostas, a água arrasta lama e pedras pelas quebradas: é o aluvião. Em maio de 1993, um aluvião desceu pela Quebrada de Macul e atingiu bairros do leste da cidade.',
+        q:'Por que construir casas na saída de uma quebrada, perto da montanha, é perigoso?' },
+      { k:'cli', t:'O céu lavado', ver:['cl-sl-cordilheira'],
+        d:'A foto com a cordilheira branca e nítida tem uma explicação. Uma frente fria de inverno traz chuva na cidade e neve na montanha. A chuva arrasta para o chão a poeira e a fuligem que ficam no ar. No dia seguinte, o céu está limpo e a neve nova brilha: é o melhor momento para fotografar os Andes de Santiago.',
+        q:'Na sua cidade, a paisagem fica diferente depois de uma chuva? O que muda?' }],
     e6:[
       { k:'cli', t:'Mais alto, mais frio', ver:['ec-pista'],
         d:'A cada mil metros de subida, a temperatura cai em média 6,5 °C. Entre Santiago, a uns 550 metros, e o alto de El Colorado, a 3.330, são quase três quilômetros de desnível: cerca de 18 graus a menos. Por isso pode fazer sol e calor na cidade e nevar na montanha na mesma tarde, a menos de duas horas de estrada.',
@@ -2188,21 +2219,36 @@ var AR_CURIOS = [
         q:'Na foto do contraste, o lado com neve e o lado seco estão virados para direções diferentes? O que o sol tem a ver com isso?' },
       { k:'veg', t:'Acima das árvores', fonte:FT_LUEBERT, ver:['cord-sem-neve'],
         d:'Lá em cima não há árvores. A partir de certa altitude, o frio, o vento e o solo raso impedem que elas cresçam: é o limite das árvores. O que sobrevive são plantas baixas, em almofada ou rente ao chão, que escapam do vento e aproveitam o calor que a terra guarda. Muitas florescem depressa, no verão curto entre um inverno e outro.',
-        q:'Por que uma planta rente ao chão sofre menos com o vento e o frio do que uma árvore alta?' }],
+        q:'Por que uma planta rente ao chão sofre menos com o vento e o frio do que uma árvore alta?' },
+      { k:'pro', t:'Por que o céu fica laranja', ver:['ec-nascer-do-sol','ec-por-do-sol'],
+        d:'A luz do sol é a soma de todas as cores. Ao atravessar o ar, a parte azul se espalha mais, e por isso o céu do meio-dia é azul. No nascer e no pôr do sol, a luz chega inclinada e atravessa muito mais ar até nós. No caminho, quase todo o azul se espalha e fica para trás: sobram o laranja e o vermelho. Na montanha, com o ar limpo e seco, essas cores ficam ainda mais fortes.',
+        q:'Se o céu é azul por causa do ar, de que cor você imagina o céu da Lua, onde quase não há ar?' }],
     a0:[
       { k:'pro', t:'A neve devolve o sol', fonte:FT_OMS, ver:['vn-vista'],
         d:'Neve fresca reflete até 80% da radiação ultravioleta do sol; a areia da praia reflete bem menos. Além disso, a cada mil metros de altitude o ultravioleta aumenta cerca de 10%, porque há menos ar para filtrá-lo. Somando as duas coisas, a 3.000 metros o sol queima de cima e de baixo. Por isso, aqui, óculos escuros e protetor solar são equipamento, não acessório.',
         q:'Por que dá para se queimar de sol num dia frio, na neve?' },
       { k:'cli', t:'Menos ar a cada passo', ver:['vn-cavalos'],
         d:'A 3.000 metros, o ar tem cerca de 70% da pressão do nível do mar. Cada respiração traz menos oxigênio, e o corpo responde: o coração bate mais rápido e a respiração acelera. Subir uma escada na neve cansa muito mais do que na cidade, e não é falta de preparo, é falta de ar. Com alguns dias de altitude, o corpo começa a se adaptar.',
-        q:'Os cavalos do vídeo trabalham nessa altitude todos os dias. Por que eles sentem menos o esforço do que um visitante que acabou de subir?' }],
+        q:'Os cavalos do vídeo trabalham nessa altitude todos os dias. Por que eles sentem menos o esforço do que um visitante que acabou de subir?' },
+      { k:'pro', t:'Como nasce a neve', ver:['vn-teleferico'],
+        d:'Dentro da nuvem, o vapor de água congela em volta de partículas minúsculas de poeira e forma cristais de gelo. Todo cristal de neve cresce em seis braços, por causa do jeito como as moléculas de água se encaixam. Neve fresca é quase toda ar entre os cristais. Por isso ela é fofa, abafa o som e esquenta o iglu.',
+        q:'Se a neve é quase toda ar, por que um iglu feito de neve consegue ser mais quente por dentro do que o lado de fora?' },
+      { k:'pro', t:'O voo do condor',
+        d:'O sol esquenta as encostas, e o ar em contato com elas fica mais quente e sobe. O condor, a maior ave voadora dos Andes, usa essas correntes de ar quente e o vento que bate nas montanhas para subir sem esforço. Ele pode passar horas no ar quase sem bater as asas. É a mesma física que eleva os planadores.',
+        q:'Por que o condor costuma voar mais nas horas quentes do dia do que logo cedo?' }],
     a1:[
       { k:'cli', t:'Do seco ao úmido',
         d:'A temporada argentina começou na cordilheira e desceu até aqui. No caminho, a chuva muda de tamanho: Mendoza, ao pé dos Andes, recebe cerca de 200 milímetros por ano; Buenos Aires, mais de 1.000. A umidade que chega à capital vem do Atlântico e da bacia do Paraná, não do Pacífico, que ficou do outro lado da montanha.',
         q:'O que essa diferença de chuva muda na paisagem e no que se planta em cada lugar?' },
       { k:'pro', t:'Uma mata que se plantou sozinha', ver:['ar-puerto-madero-noite'],
         d:'O próprio Puerto Madero foi construído no fim do século XIX ganhando terra ao rio. Ao lado dele fica a Reserva Ecológica Costanera Sur. Nos anos 1970, ali era rio, e a cidade despejava entulho de obras para fazer um aterro que viraria bairro. A obra parou. A água, as aves e o vento trouxeram sementes, e o aterro virou mata, lagoa e capinzal sem ninguém plantar. Os biólogos chamam isso de sucessão ecológica, e hoje a reserva abriga centenas de espécies de aves.',
-        q:'Se um terreno da sua cidade ficasse vinte anos sem ninguém mexer, o que você acha que cresceria ali?' }]
+        q:'Se um terreno da sua cidade ficasse vinte anos sem ninguém mexer, o que você acha que cresceria ali?' },
+      { k:'oce', t:'Água doce encontra o mar', ver:['ar-puerto-madero-noite'],
+        d:'O Río de la Plata recebe a água doce do Paraná e do Uruguai e a leva até o Atlântico. A água doce é mais leve que a salgada, então, no encontro, ela tende a correr por cima, enquanto a água do mar entra por baixo, como uma cunha. Essa mistura em camadas cria um ambiente único, onde vivem peixes de rio e de mar.',
+        q:'Se você misturar água com sal num copo e, devagar, colocar água doce por cima, o que acontece?' },
+      { k:'veg', t:'As árvores da cidade',
+        d:'Em novembro, Buenos Aires fica lilás com a floração dos jacarandás, árvores nativas do norte da Argentina e de países vizinhos. O palo borracho, de tronco barrigudo e espinhoso, também é sul-americano. Já os plátanos, que fazem sombra em muitas ruas, vieram do hemisfério norte. Andar pela cidade é passear por uma coleção de árvores daqui e de longe.',
+        q:'Que árvore marca uma estação do ano na sua cidade, florindo ou mudando de cor?' }]
   };
   function alemHtml(id){
     var lista = ALEM[id]; if (!lista) return '';
@@ -2875,19 +2921,13 @@ var AR_CURIOS = [
 
   /* ---------------- música de fundo, por país ---------------- */
   (function(){
+    // por enquanto só o Chile tem música (escolha da Ana, 10/12/2026)
     var LISTAS = {
       cl:[
-        {f:'cl-1', t:'No Frills Cumbia', a:'Kevin MacLeod', g:'cumbia instrumental', l:'CC BY 3.0', u:'https://commons.wikimedia.org/wiki/File:No_Frills_Cumbia_(ISRC_USUAN1100275).mp3'},
-        {f:'cl-3', t:'Taska junto ao riacho, em Colchane', a:'Eugenio Challapa · gravação Diegolar', g:'flauta aimara', l:'CC BY 4.0', u:'https://freesound.org/people/Diegolar/sounds/406906/'},
-        {f:'cl-2', t:'Rebajada Campanera', a:'ProtoplasmaKid', g:'cumbia instrumental', l:'CC BY-SA 4.0', u:'https://commons.wikimedia.org/wiki/File:Rebajada_Campanera.ogg'}],
-      ar:[
-        {f:'ar-3', t:'Siku em Cafayate, Salta', a:'músico não identificado · gravação Elmer_Tom', g:'siku andino', l:'CC0', u:'https://freesound.org/people/Elmer_Tom/sounds/787582/'},,],
-      uy:[
-        {f:'uy-1', t:'Pánico y sabor', a:'Capitán Ulkoma', g:'cumbia uruguaia', l:'CC BY-SA 4.0', u:'https://capitanulkoma.bandcamp.com/album/exceso-de-cumbia'},
-        {f:'uy-3', t:'Candombe entre os prédios, Montevidéu', a:'tamborileros · gravação ninoing', g:'candombe afro-uruguaio', l:'CC BY 4.0', u:'https://freesound.org/people/ninoing/sounds/698415/'},
-        {f:'uy-2', t:'El sueño de Carlos', a:'Capitán Ulkoma', g:'cumbia uruguaia', l:'CC BY-SA 4.0', u:'https://capitanulkoma.bandcamp.com/album/exceso-de-cumbia'},]
+        {f:'cl-1', t:'No Frills Cumbia', a:'Kevin MacLeod', g:'cumbia instrumental', l:'CC BY 3.0', u:'https://commons.wikimedia.org/wiki/File:No_Frills_Cumbia_(ISRC_USUAN1100275).mp3'}]
     };
     var NOME = {cl:'do Chile', ar:'da Argentina', uy:'do Uruguai'};
+    var caixaMus = document.querySelector('.musica');
     var bt = $('#musBt'), prox = $('#musProx'), cred = $('#musCred'), tx = $('#musTx');
     var som = new Audio(); som.preload = 'none'; som.volume = .45;
     var pais = 'cl', i = 0, ligado = false;
@@ -2904,13 +2944,15 @@ var AR_CURIOS = [
     function ligar(v){
       ligado = v;
       bt.setAttribute('aria-pressed', v ? 'true' : 'false');
-      prox.hidden = cred.hidden = !v;
+      prox.hidden = !v || LISTAS[pais].length < 2; cred.hidden = !v;
       if (v) tocar(); else som.pause();
     }
     bt.addEventListener('click', function(){ ligar(!ligado); });
     prox.addEventListener('click', function(){ i = (i+1) % LISTAS[pais].length; tocar(); });
     som.addEventListener('ended', function(){ i = (i+1) % LISTAS[pais].length; tocar(); });
     window.musTrocou = function(t){
+      if (!LISTAS[t]){ if (ligado) ligar(false); caixaMus.hidden = true; pais = 'cl'; return; }
+      caixaMus.hidden = false;
       pais = t; i = 0; tx.textContent = 'Música '+NOME[t];
       if (ligado) tocar();
     };

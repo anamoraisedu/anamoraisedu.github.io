@@ -462,6 +462,35 @@
     .premio .medalha,.premio.mostra,.devolutiva.mostra{animation:none}
   }
 
+  /* ---------- para ir além ---------- */
+  .alem{margin-top:1.6rem}
+  .alem-cab{display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem .55rem; margin-bottom:.7rem}
+  .alem-cab b{font-family:Fredoka; font-weight:600; font-size:1.15rem}
+  .alem-cab span{font-size:.84rem; color:var(--ink-3); font-weight:700}
+  .alem-grade{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:.75rem}
+  .tema{border:2px solid color-mix(in srgb,var(--tc) 30%, var(--line)); border-radius:22px;
+    background:color-mix(in srgb,var(--tc) 6%, var(--card)); padding:1rem 1.05rem .95rem; display:flex; flex-direction:column}
+  .tema-tag{display:inline-flex; align-items:center; gap:.35rem; align-self:flex-start;
+    font-family:Fredoka; font-weight:600; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+    color:#fff; background:var(--tc); padding:.28rem .65rem .28rem .5rem; border-radius:99px}
+  .tema-tag svg{width:15px; height:15px}
+  .tema h4{font-family:Fredoka; font-weight:600; font-size:1.08rem; margin:.6rem 0 .35rem; color:var(--tc)}
+  .tema p{margin:0 0 .6rem; font-size:.9rem; line-height:1.5; color:var(--ink-2); font-weight:600}
+  .tema .pense{background:var(--card); border-left:4px solid var(--tc); border-radius:4px 14px 14px 4px;
+    padding:.55rem .75rem; color:var(--ink)}
+  .tema .pense b{display:block; font-family:Fredoka; font-weight:600; font-size:.7rem; letter-spacing:.09em;
+    text-transform:uppercase; color:var(--tc); margin-bottom:.1rem}
+  .alem-vers{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.1rem 0 .55rem}
+  .alem-vers > span{width:100%; font-size:.72rem; font-weight:800; color:var(--ink-3); letter-spacing:.04em}
+  .alem-ver{font:inherit; font-size:.8rem; font-weight:700; color:var(--ink); cursor:pointer; text-align:left;
+    background:var(--card); border:2px solid color-mix(in srgb,var(--tc) 40%, var(--line)); border-radius:99px;
+    padding:.3rem .75rem .3rem .45rem; display:inline-flex; gap:.4rem; align-items:center; transition:border-color .2s, transform .2s}
+  .alem-ver span{width:22px; height:22px; flex:none; border-radius:50%; background:var(--tc); color:#fff;
+    display:grid; place-items:center; font-size:.62rem}
+  .alem-ver:hover,.alem-ver:focus-visible{border-color:var(--tc); transform:translateY(-1px)}
+  .alem-ver:focus-visible{outline:3px solid var(--tc); outline-offset:2px}
+  .tema .fonte{margin:auto 0 0; padding-top:.5rem; border-top:1px dashed var(--line); font-size:.7rem; line-height:1.4; color:var(--ink-3)}
+
   /* faíscas da recompensa */
   .faisca{position:fixed; width:9px;height:9px;border-radius:2px; pointer-events:none; z-index:90}
 
@@ -2072,6 +2101,101 @@ var AR_CURIOS = [
   var FOTOS = {"c1": {"b64": "img/c1.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "Quadro exposto no Museu de Belas Artes", "pos": "40%"}, "c2": {"b64": "img/c2.jpg", "lic": "CC BY-SA 2.0", "aut": "Dennis G. Jarvis", "file": "Chile-03799 - Lautaro (49039222081).jpg", "pos": "6%"}, "c3": {"b64": "img/c3.jpg", "lic": "CC BY-SA 4.0", "aut": "Museo Histórico Nacional", "file": "Chupalla.jpg"}, "e1": {"b64": "img/e1.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "O litoral de pedra em Isla Negra"}, "e2": {"b64": "img/e2.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "O parque da Viña Undurraga, em Talagante"}, "e3": {"b64": "img/e3.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "O Museu de Belas Artes, andar superior", "pos": "45%"}, "e4": {"b64": "img/e4.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "A Fonte de Netuno, no Cerro Santa Lucía"}, "e42": {"b64": "img/e42.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "A cordilheira com neve, vista do Cerro Santa Lucía", "pos": "62%"}, "e6": {"b64": "img/e6.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "El Colorado, da pista", "pos": "88%"}, "a-c3": {"b64": "img/a-c3.jpg", "lic": "CC BY-SA 4.0", "aut": "Leandro Kibisz", "file": "Buenos Aires - Museo Hotel de Inmigrantes 01.JPG"}, "a0": {"b64": "img/a0.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "Valle Nevado, visto do alto", "pos": "58%"}, "a7": {"b64": "img/a7.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "A cordilheira dos Andes vista do avião", "pos": "72%"}, "a6": {"b64": "img/a6.jpg", "lic": "CC BY-SA 4.0", "aut": "Smsuez", "file": "BODEGA SALENTEIN.jpg"}, "a1": {"b64": "img/a1.jpg", "lic": "arquivo pessoal", "aut": "Ana Claudia Morais Alves", "file": "Puerto Madero à noite, com a Puente de la Mujer"}, "a5": {"b64": "img/a5.jpg", "lic": "CC BY-SA 3.0", "aut": "Adam Jones Adam63", "file": "Boat Trip on the Parana Delta - Near Tigre - Argentina.JPG"}, "a2": {"b64": "img/a2.jpg", "lic": "CC BY-SA 3.0", "aut": "Roxyuru", "file": "A boat to unite two countries.JPG"}, "u-c1": {"b64": "img/u-c1.jpg", "lic": "CC BY-SA 4.0", "aut": "Damiantorko", "file": "Blas Jaime en Salsipuedes Monumento.jpg"}, "u-c2": {"b64": "img/u-c2.jpg", "lic": "CC BY 2.0", "aut": "superturtle from (optional)", "file": "Calle en Colonia del Sacramento.jpg"}, "u-c3": {"b64": "img/u-c3.jpg", "lic": "CC BY-SA 4.0", "aut": "Felipe Restrepo Acosta", "file": "2016 Capitel con Cariátides del Palacio Legislativo Montevideo Uruguay.jpg"}, "u1": {"b64": "img/u1.jpg", "lic": "CC BY-SA 3.0", "aut": "Banfield", "file": "Calle De Los Suspiros, Colonia del Sacramento.jpg"}, "u2": {"b64": "img/u2.jpg", "lic": "CC BY-SA 4.0", "aut": "Felipe Restrepo Acosta", "file": "2016 Montevideo edificios en la rambla Gran Bretaña - Uruguay.jpg"}, "u3": {"b64": "img/u3.jpg", "lic": "CC BY-SA 3.0", "aut": "Andrés Franchi Ugart…", "file": "Argentino Hotel Piriapolis - panoramio.jpg"}, "u4": {"b64": "img/u4.jpg", "lic": "CC BY-SA 4.0", "aut": "NaBUru38", "file": "Anochecer en los Dedos de Punta del Este, abril de 2024 - 01.jpg"}, "a8": {"b64": "img/a8.jpg", "lic": "CC BY 2.0", "aut": "https://www.flickr.com/people/jmage/", "file": "Argentina Gaucho 01.jpg"}, "a-c1": {"b64": "img/a-c1.jpg", "lic": "Public domain", "aut": "Archivo General de la Nación Argentina", "file": "Argentina - Cacique tehuelche Sacamat.jpeg"}, "a-c2": {"b64": "img/a-c2.jpg", "lic": "CC BY 2.5", "aut": "autor não identificado", "file": "20060128 - Cabildo de Buenos Aires.jpg"}};
 
   var MIDIA = {"a0": [["v", "vn-vista", "A vista do alto de Valle Nevado"], ["v", "vn-teleferico", "O teleférico subindo a montanha"], ["v", "vn-cavalos", "Cavalos na neve"], ["v", "vn-rental", "O aluguel de equipamento"]], "e6": [["v", "ec-pista", "El Colorado, visto da pista"], ["v", "ec-restaurante", "Do restaurante do parque"], ["v", "fa-vista", "Farellones"], ["v", "cord-sem-neve", "A cordilheira sem neve — antes da nevasca"], ["f", "cord-deserto", "O contraste entre a parte nevada e a desértica"], ["f", "ec-nascer-do-sol", "O nascer do sol em El Colorado"], ["f", "ec-por-do-sol", "O fim de tarde em El Colorado"], ["f", "ec-esqui", "Esquiadores na pista de El Colorado"]], "e3": [["f", "cl-ba-cupula", "O Museu de Belas Artes, andar superior"], ["f", "cl-ba-escada", "A escadaria do Museu de Belas Artes"], ["f", "cl-ba-cariatides", "A estrutura do Museu de Belas Artes"], ["f", "cl-ba-galeria", "Uma sala do Museu de Belas Artes"], ["f", "cl-ba-tela", "Quadro exposto no Museu de Belas Artes"], ["f", "cl-igreja-pedra", "A igreja das pedras"]], "c1": [["f", "cl-quadro-mapuche", "Quadro exposto no Museu de Belas Artes"]], "c2": [["f", "cl-moneda", "La Moneda, vista da praça"], ["f", "cl-moneda-allende", "La Moneda e a estátua de Allende"]], "c3": [["v", "cl-sl-maqui", "Maqui e placa em mapudungun na feira do Santa Lucía"], ["v", "cl-sl-chupallas", "Chupallas e tecidos, no artesanato do cerro"], ["f", "cl-centro", "O centro de Santiago"]], "e4": [["f", "cl-sl-neptuno", "A Fonte de Netuno, no Cerro Santa Lucía"], ["f", "cl-sl-terraco", "A fonte de baixo, no Cerro Santa Lucía"], ["f", "cl-sl-alto", "O alto do cerro, com a fonte e as palmeiras"], ["f", "cl-sl-biblioteca", "A Biblioteca Nacional, na avenida principal do centro"], ["f", "cl-sl-biblioteca-noite", "A Biblioteca Nacional à noite, em frente à entrada principal do cerro"], ["v", "cl-sl-gruta", "As grutas de pedra, por dentro"], ["v", "cl-sl-feira", "A feira de artesanato dentro do cerro"]], "e42": [["f", "cl-sl-cordilheira", "A cordilheira com neve, vista do Cerro Santa Lucía"], ["f", "cl-cord-cidade", "Os Andes sem neve, vistos do Cerro Santa Lucía"], ["f", "cl-cord-rua", "Os Andes vistos do bairro Santa Lucía, na rua Carmen"]], "e2": [["v", "undurraga-vinhedo", "O vinhedo da Undurraga no inverno"], ["v", "undurraga-museu", "O museu da Undurraga: cestos, cerâmica e tecidos"], ["f", "undurraga-parque", "O parque da vinícola"]], "a1": [["f", "ar-puerto-madero-noite", "Puerto Madero à noite: a fragata Sarmiento e a Puente de la Mujer"], ["v", "ar-croque-madame", "O restaurante Croque Madame"], ["f", "ar-prato-2", "Um prato argentino"], ["f", "ar-prato-1", "Outro prato, outra mesa"]], "e1": [["v", "isla-negra-costa", "O caminho até o mar, em Isla Negra"]]};
+  /* ---------------- para ir além: o que as imagens do lugar ensinam ---------------- */
+  var FT_LUEBERT = 'LUEBERT, F.; PLISCOFF, P. <i>Sinopsis bioclimática y vegetacional de Chile</i>. 2. ed. Santiago: Editorial Universitaria, 2017.';
+  var FT_THIEL = 'THIEL, M. <i>et al.</i> The Humboldt Current System of northern and central Chile. <i>Oceanography and Marine Biology: An Annual Review</i>, v. 45, p. 195-344, 2007.';
+  var FT_GARREAUD = 'GARREAUD, R. D. <i>et al.</i> The Central Chile Mega Drought (2010–2018): a climate dynamics perspective. <i>International Journal of Climatology</i>, v. 40, n. 1, p. 421-439, 2020.';
+  var FT_OMS = 'WORLD HEALTH ORGANIZATION. <i>Global Solar UV Index</i>: a practical guide. Geneva: WHO, 2002.';
+  var TEMAS = {
+    oce:['Oceano','var(--pacifico-2)','onda'],
+    veg:['Vegetação','var(--valle-2)','folha'],
+    cli:['Clima','var(--sol-2)','sol'],
+    pro:['Processo natural','var(--cobre-2)','camada'],
+    nat:['Natureza e cultura','var(--andino)','mesa']
+  };
+  var ALEM = {
+    e1:[
+      { k:'oce', t:'O maior oceano do planeta', ver:['isla-negra-costa'],
+        d:'Sozinho, o Pacífico cobre cerca de um terço da superfície da Terra, mais do que todos os continentes juntos. Na borda dele, aqui no Chile, a placa de Nazca mergulha por baixo da América do Sul. É o chamado Círculo de Fogo, a faixa de vulcões e terremotos que contorna o oceano inteiro. Em 27 de fevereiro de 2010, um terremoto de magnitude 8,8 sacudiu o centro-sul do país, e as ondas do tsunami chegaram à costa minutos depois.',
+        q:'No litoral chileno, placas azuis indicam a rota de fuga em caso de tsunami. Por que quem vive na beira do Pacífico precisa saber para onde correr?' },
+      { k:'pro', t:'A água do fundo que sobe', fonte:FT_THIEL,
+        d:'O vento que sopra do sul, ao longo da costa, empurra a água da superfície para longe da praia. Para ocupar o lugar dela, sobe água do fundo, fria e cheia de nutrientes. É a ressurgência. Os nutrientes alimentam o plâncton, o plâncton alimenta a anchova, e a anchova alimenta aves, lobos-marinhos e pescadores. Por isso este é um dos mares mais produtivos do mundo.',
+        q:'Se o vento parasse de soprar por semanas, o que você imagina que aconteceria com os peixes da costa?' },
+      { k:'veg', t:'Plantas de pedra e sal', fonte:FT_LUEBERT, ver:['isla-negra-costa'],
+        d:'Na costa rochosa do Chile central cresce o matorral costeiro: arbustos baixos de folhas pequenas e duras, cactos e bromélias como o chagual (<i>Puya chilensis</i>), que lança uma haste de flor mais alta que uma pessoa. Folha pequena perde menos água, e planta baixa aguenta melhor o vento e o sal que vêm do mar.',
+        q:'No caminho até o mar, a vegetação é alta ou rente ao chão? O que o vento tem a ver com isso?' }],
+    e2:[
+      { k:'veg', t:'O bosque de folha dura', fonte:FT_LUEBERT,
+        d:'Antes das parreiras, o vale era coberto pelo bosque esclerófilo: de <i>esclero</i>, duro, e <i>filo</i>, folha. Peumo, quillay, litre, boldo e espinho são árvores de folhas grossas e enceradas, feitas para atravessar o verão seco sem perder água. A casca do quillay faz espuma e foi usada por muito tempo para lavar roupa e cabelo. Hoje esse bosque sobrevive em pedaços, nos morros, entre plantações e cidades.',
+        q:'Quando um vale inteiro vira plantação, o que acontece com os animais que viviam no bosque?' },
+      { k:'pro', t:'A videira dorme no inverno', ver:['undurraga-vinhedo'],
+        d:'No vídeo, o vinhedo está sem folhas. A planta não morreu: está em dormência. No outono ela derruba as folhas, para de crescer e guarda energia no tronco e na raiz. O frio do inverno funciona como um relógio, e depois de acumular horas de frio a videira brota por igual na primavera. É também no inverno, com a planta parada, que se faz a poda.',
+        q:'Se os invernos ficarem mais quentes, o que pode acontecer com o calendário da vinha?' },
+      { k:'nat', t:'Feito do que a terra dá', ver:['undurraga-museu'],
+        d:'Cada objeto do museu começou como um material do lugar: fibra de planta, argila do chão, lã de animal. Antes da indústria, saber fazer um cesto era saber qual planta crescia perto do rio e em que época colher. Por isso um cesto também é um mapa do que crescia ao redor de quem o fez.',
+        q:'Escolha um objeto da sua casa. De que material ele é feito, e de onde veio esse material?' }],
+    c3:[
+      { k:'veg', t:'Maqui', ver:['cl-sl-maqui'],
+        d:'Na feira do Santa Lucía, o maqui aparece com placa em mapudungun, a língua de onde vem o nome. É um arbusto nativo do centro-sul do Chile, de frutinhas quase pretas. Para os mapuche, é alimento e remédio, e tem lugar nas cerimônias. Hoje o fruto é vendido no mundo todo como “superalimento”, mas o conhecimento sobre ele é muito mais antigo que o rótulo.',
+        q:'Quando um fruto conhecido por um povo vira produto vendido no mundo, quem deveria ganhar com isso?' }],
+    e4:[
+      { k:'cli', t:'Uma ilha de frescor', ver:['cl-sl-alto'],
+        d:'Asfalto e concreto absorvem o sol de dia e devolvem o calor à noite. Por isso o centro de uma cidade costuma ser mais quente que os arredores: é a ilha de calor urbana. Um morro arborizado no meio do centro, com sombra e água nas fontes, faz o contrário e vira uma ilha de frescor. A sombra das árvores e a água que evapora das folhas resfriam o ar em volta.',
+        q:'Numa tarde de verão, onde estaria mais fresco: na avenida lá embaixo ou no alto do cerro? Por quê?' }],
+    e42:[
+      { k:'cli', t:'A linha da neve', ver:['cl-sl-cordilheira','cl-cord-cidade'],
+        d:'Compare as fotos tiradas do mesmo cerro: numa, a cordilheira está branca; na outra, quase não há neve. A altitude a partir da qual a neve se acumula, a linha de neve, sobe e desce com as estações. Cada frente fria do inverno pinta a montanha de branco. No verão, a neve recua para os picos mais altos.',
+        q:'Por que a neve dura mais nos picos do que nas encostas mais baixas?' },
+      { k:'pro', t:'A montanha que guarda água', fonte:FT_GARREAUD,
+        d:'A neve funciona como uma caixa-d’água: guarda a água que cai no inverno e a solta devagar, no derretimento da primavera e do verão, justamente quando quase não chove em Santiago. É essa água que enche o rio Maipo, de onde vem a maior parte do que a cidade consome. Desde 2010, o Chile central vive uma sequência de anos secos tão longa que os climatologistas a chamam de megasseca.',
+        q:'De onde vem a água da torneira da sua cidade? Um inverno seco lá longe chegaria até a sua casa?' }],
+    e6:[
+      { k:'cli', t:'Mais alto, mais frio', ver:['ec-pista'],
+        d:'A cada mil metros de subida, a temperatura cai em média 6,5 °C. Entre Santiago, a uns 550 metros, e o alto de El Colorado, a 3.330, são quase três quilômetros de desnível: cerca de 18 graus a menos. Por isso pode fazer sol e calor na cidade e nevar na montanha na mesma tarde, a menos de duas horas de estrada.',
+        q:'Se em Santiago faz 20 °C, que temperatura você espera encontrar no alto da pista?' },
+      { k:'pro', t:'A encosta que derrete primeiro', ver:['cord-deserto'],
+        d:'No hemisfério sul, as encostas viradas para o norte recebem o sol mais de frente ao longo do dia. Nelas a neve derrete antes e a terra aparece cedo. As viradas para o sul passam mais tempo na sombra e guardam neve por mais semanas. É uma das razões de a montanha às vezes parecer dividida: um lado branco, outro seco.',
+        q:'Na foto do contraste, o lado com neve e o lado seco estão virados para direções diferentes? O que o sol tem a ver com isso?' },
+      { k:'veg', t:'Acima das árvores', fonte:FT_LUEBERT, ver:['cord-sem-neve'],
+        d:'Lá em cima não há árvores. A partir de certa altitude, o frio, o vento e o solo raso impedem que elas cresçam: é o limite das árvores. O que sobrevive são plantas baixas, em almofada ou rente ao chão, que escapam do vento e aproveitam o calor que a terra guarda. Muitas florescem depressa, no verão curto entre um inverno e outro.',
+        q:'Por que uma planta rente ao chão sofre menos com o vento e o frio do que uma árvore alta?' }],
+    a0:[
+      { k:'pro', t:'A neve devolve o sol', fonte:FT_OMS, ver:['vn-vista'],
+        d:'Neve fresca reflete até 80% da radiação ultravioleta do sol; a areia da praia reflete bem menos. Além disso, a cada mil metros de altitude o ultravioleta aumenta cerca de 10%, porque há menos ar para filtrá-lo. Somando as duas coisas, a 3.000 metros o sol queima de cima e de baixo. Por isso, aqui, óculos escuros e protetor solar são equipamento, não acessório.',
+        q:'Por que dá para se queimar de sol num dia frio, na neve?' },
+      { k:'cli', t:'Menos ar a cada passo', ver:['vn-cavalos'],
+        d:'A 3.000 metros, o ar tem cerca de 70% da pressão do nível do mar. Cada respiração traz menos oxigênio, e o corpo responde: o coração bate mais rápido e a respiração acelera. Subir uma escada na neve cansa muito mais do que na cidade, e não é falta de preparo, é falta de ar. Com alguns dias de altitude, o corpo começa a se adaptar.',
+        q:'Os cavalos do vídeo trabalham nessa altitude todos os dias. Por que eles sentem menos o esforço do que um visitante que acabou de subir?' }],
+    a1:[
+      { k:'cli', t:'Do seco ao úmido',
+        d:'A temporada argentina começou na cordilheira e desceu até aqui. No caminho, a chuva muda de tamanho: Mendoza, ao pé dos Andes, recebe cerca de 200 milímetros por ano; Buenos Aires, mais de 1.000. A umidade que chega à capital vem do Atlântico e da bacia do Paraná, não do Pacífico, que ficou do outro lado da montanha.',
+        q:'O que essa diferença de chuva muda na paisagem e no que se planta em cada lugar?' },
+      { k:'pro', t:'Uma mata que se plantou sozinha', ver:['ar-puerto-madero-noite'],
+        d:'O próprio Puerto Madero foi construído no fim do século XIX ganhando terra ao rio. Ao lado dele fica a Reserva Ecológica Costanera Sur. Nos anos 1970, ali era rio, e a cidade despejava entulho de obras para fazer um aterro que viraria bairro. A obra parou. A água, as aves e o vento trouxeram sementes, e o aterro virou mata, lagoa e capinzal sem ninguém plantar. Os biólogos chamam isso de sucessão ecológica, e hoje a reserva abriga centenas de espécies de aves.',
+        q:'Se um terreno da sua cidade ficasse vinte anos sem ninguém mexer, o que você acha que cresceria ali?' }]
+  };
+  function alemHtml(id){
+    var lista = ALEM[id]; if (!lista) return '';
+    var midia = MIDIA[id] || [];
+    var cards = lista.map(function(c){
+      var tm = TEMAS[c.k];
+      var vers = (c.ver||[]).map(function(nome){
+        for (var i=0;i<midia.length;i++) if (midia[i][1] === nome)
+          return '<button class="alem-ver" type="button" data-m="'+i+'"><span>'+(midia[i][0]==='v'?'▶':'◉')+'</span>'+midia[i][2]+'</button>';
+        return '';
+      }).join('');
+      return '<article class="tema" style="--tc:'+tm[1]+'">'
+        + '<span class="tema-tag">'+svgIco(tm[2],2.3)+tm[0]+'</span>'
+        + '<h4>'+c.t+'</h4><p>'+c.d+'</p>'
+        + '<p class="pense"><b>Pense nisso</b>'+c.q+'</p>'
+        + (vers ? '<div class="alem-vers"><span>No arquivo da Ana</span>'+vers+'</div>' : '')
+        + (c.fonte ? '<p class="fonte">Fonte: '+c.fonte+'</p>' : '')
+        + '</article>';
+    }).join('');
+    return '<section class="alem" aria-label="Para ir além">'
+      + '<div class="alem-cab"><b>Para ir além</b><span>o que as imagens deste lugar ensinam</span></div>'
+      + '<div class="alem-grade">'+cards+'</div></section>';
+  }
   var CREDITO_PESSOAL = "Ana Claudia Morais Alves · arquivo pessoal";
   var ICO_CURIO = {"onda": "<path d=\"M-11 2 q5.5-6 11 0 t11 0\"/><path d=\"M-11 8 q5.5-6 11 0 t11 0\"/>", "batata": "<ellipse cx=\"0\" cy=\"2\" rx=\"10\" ry=\"7.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"-4\" cy=\"0\" r=\"1.5\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"2\" cy=\"4\" r=\"1.3\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"4\" cy=\"-2\" r=\"1.1\" fill=\"#fff\" stroke=\"none\"/><path d=\"M0 -6 q2-5 6-6\"/>", "fala": "<path d=\"M10 2 a2 2 0 0 1-2 2H-2l-5 4V-6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z\"/>", "morro": "<path d=\"M-11 7 L-3 -6 L1 0 L4 -5 L11 7 Z\"/>", "rolo": "<rect x=\"-9\" y=\"-8\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M-5 -3 h10M-5 1 h10M-5 5 h6\"/>", "barra": "<path d=\"M-10 4 L-6 -4 L6 -4 L10 4 Z\"/><path d=\"M-6 -4 L-3 -8 L9 -8 L6 -4\"/>", "condor": "<path d=\"M-11 0 q6-6 11 0 q-6-2.5-11 0 Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M0 0 q6-6 11 0 q-6-2.5-11 0 Z\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"0\" cy=\"1\" rx=\"2.4\" ry=\"1.7\" fill=\"currentColor\" stroke=\"none\"/>", "gente": "<circle cx=\"-5\" cy=\"-4\" r=\"3\"/><circle cx=\"5\" cy=\"-4\" r=\"3\"/><path d=\"M-11 7 q0-5 6-5 t6 5\"/><path d=\"M1 7 q0-5 6-5 t6 5\"/>"};
   var $ = function(s,r){ return (r||document).querySelector(s); };
@@ -2089,7 +2213,9 @@ var AR_CURIOS = [
     morro:'<path d="M3 19 L9 8 L13 14 L16 9 L21 19 Z"/>',
     camada:'<path d="M12 3 L21 8 L12 13 L3 8 Z"/><path d="M4 12 l8 4 8-4"/>',
     agua:'<path d="M12 3 c4 5 6 7.5 6 10.5a6 6 0 0 1-12 0C6 10.5 8 8 12 3z"/>',
-    neve:'<path d="M12 3v18"/><path d="M4.5 7.5l15 9"/><path d="M19.5 7.5l-15 9"/>'
+    neve:'<path d="M12 3v18"/><path d="M4.5 7.5l15 9"/><path d="M19.5 7.5l-15 9"/>',
+    folha:'<path d="M5 19 C5 10 11 5 20 4 C19 13 14 19 5 19 Z"/><path d="M5 19 L13 11"/>',
+    sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
   function svgIco(n,sw){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2.1)+'" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>'; }
 
@@ -2230,7 +2356,13 @@ var AR_CURIOS = [
   desenhaEstacoes(UY_TRILHA, '#estacoesUY');
 
   /* ---------------- nuvens ---------------- */
+  // segundo clique no mesmo ponto fecha a nuvem; sem clique, ela some no tempo de sempre
+  function fechaNuvem(alvo){
+    var d = alvo._nuvem; if (!d) return;
+    clearTimeout(d._t); alvo._nuvem = null; d.remove();
+  }
   function nuvem(c, alvo){
+    if (alvo._nuvem){ fechaNuvem(alvo); return; }
     var r = alvo.getBoundingClientRect();
     var d = document.createElement('div');
     d.className = 'nuvem';
@@ -2240,9 +2372,10 @@ var AR_CURIOS = [
     var foto = c.f ? '<img class="nf" src="midia/'+c.f+'.jpg" alt="" loading="lazy">' : '';
     d.innerHTML = foto + '<span class="q">'+c.q+'</span>'+c.t
                 + (c.f ? '<span class="nc">Foto · Ana Claudia Morais Alves</span>' : '');
-    if (c.f) d.classList.add('com-foto');
+    if (c.f){ d.classList.add('com-foto'); d.style.animationDuration='8.8s'; }
     $('#nuvens').appendChild(d);
-    setTimeout(function(){ d.remove(); }, c.f ? 9000 : 5600);
+    alvo._nuvem = d;
+    d._t = setTimeout(function(){ fechaNuvem(alvo); }, c.f ? 9000 : 5600);
   }
 
   /* ---------------- painel da aula ---------------- */
@@ -2322,6 +2455,7 @@ var AR_CURIOS = [
       +     '<p id="premio-txt"></p>'
       +     '<div class="acoes" style="justify-content:center" id="premio-acoes"></div>'
       +   '</div>'
+      +   alemHtml(a.id)
       +   '<div class="acoes" style="margin-top:1rem">'
       +     '<button class="bt vazado" id="voltar" type="button">← Voltar ao mapa</button>'
       +   '</div>'
@@ -2443,6 +2577,11 @@ var AR_CURIOS = [
     if (itens){
       [].forEach.call(caixa.querySelectorAll('.tira'), function(t){
         t.addEventListener('click', function(){ abrirVisor(itens, +t.dataset.m); });
+      });
+      [].forEach.call(caixa.querySelectorAll('.alem-ver'), function(t){
+        t.addEventListener('click', function(){ abrirVisor(itens, +t.dataset.m); });
+      });
+      [].forEach.call(caixa.querySelectorAll('.tira'), function(t){
         // a miniatura de vídeo mostra o primeiro quadro ao passar o mouse
         var v = t.querySelector('video');
         if (v){

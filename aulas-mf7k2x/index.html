@@ -132,6 +132,29 @@
     padding:.1rem .5rem; font-weight:600}
   .tmp[aria-selected="true"] .tag-prep{background:rgba(255,255,255,.3); color:#fff}
 
+  /* música de fundo: só toca quando a pessoa liga */
+  .musica{margin-left:auto; display:flex; gap:.35rem; align-items:center}
+  .mus-bt,.mus-prox{font:inherit; font-family:Fredoka; font-weight:600; font-size:.9rem; cursor:pointer;
+    border:2px dashed var(--line); background:var(--card); color:var(--ink-2); border-radius:100px;
+    padding:.5rem 1.05rem .5rem .8rem; display:flex; align-items:center; gap:.5rem; transition:border-color .2s, color .2s, background .2s}
+  .mus-prox{padding:.5rem .85rem; font-size:1.1rem; line-height:1}
+  .mus-prox[hidden]{display:none}
+  .mus-bt:hover,.mus-prox:hover{border-color:var(--cobre); color:var(--cobre)}
+  .mus-bt:focus-visible,.mus-prox:focus-visible{outline:3px solid var(--cobre); outline-offset:2px}
+  .mus-bt[aria-pressed="true"]{border-style:solid; border-color:var(--cobre); background:var(--cobre); color:#fff}
+  .mus-ico{display:flex; align-items:flex-end; gap:2px; height:14px; width:14px}
+  .mus-ico i{flex:1; background:currentColor; border-radius:1px; height:40%}
+  .mus-ico i:nth-child(2){height:100%} .mus-ico i:nth-child(3){height:65%}
+  .mus-bt[aria-pressed="true"] .mus-ico i{animation:eq .9s ease-in-out infinite alternate}
+  .mus-bt[aria-pressed="true"] .mus-ico i:nth-child(2){animation-delay:-.3s}
+  .mus-bt[aria-pressed="true"] .mus-ico i:nth-child(3){animation-delay:-.6s}
+  @keyframes eq{from{height:25%} to{height:100%}}
+  @media (prefers-reduced-motion:reduce){ .mus-ico i{animation:none !important} }
+  .mus-cred{margin:.5rem 0 0; text-align:right; font-size:.76rem; font-weight:700; color:var(--ink-3)}
+  .mus-cred b{color:var(--ink-2)}
+  .mus-cred a{color:inherit}
+  @media (max-width:600px){ .musica{margin-left:0} .mus-cred{text-align:left} }
+
   .base{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
   @media (max-width:760px){ .base{grid-template-columns:1fr} }
   .mochila{
@@ -571,7 +594,14 @@
       <span class="bandeira" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#0038A8"><rect y="2.2" width="30" height="2.2"/><rect y="6.6" width="30" height="2.2"/><rect y="11" width="30" height="2.2"/><rect y="15.4" width="30" height="2.2"/></g><rect width="11" height="11" fill="#fff"/><circle cx="5.5" cy="5.5" r="2.6" fill="#F6B40E"/></svg></span>
       Uruguai <span class="tag-prep">em preparação</span>
     </button>
+    <div class="musica">
+      <button class="mus-bt" id="musBt" type="button" aria-pressed="false">
+        <span class="mus-ico" aria-hidden="true"><i></i><i></i><i></i></span><span id="musTx">Música do Chile</span>
+      </button>
+      <button class="mus-prox" id="musProx" type="button" aria-label="Próxima música" hidden>›</button>
+    </div>
   </div>
+  <p class="mus-cred" id="musCred" hidden></p>
 
   <div class="faixa-titulo">
     <h2 id="tit-base">🎒 Antes de subir</h2><span class="risco"></span>
@@ -2826,6 +2856,7 @@ var AR_CURIOS = [
     [].forEach.call(document.querySelectorAll('.tmp'), function(b){
       b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false');
     });
+    if (window.musTrocou) musTrocou(t);
     // os cartões entram com o mesmo movimento da abertura
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
       document.querySelectorAll('.mochila').forEach(function(e,i){
@@ -2840,6 +2871,50 @@ var AR_CURIOS = [
   [].forEach.call(document.querySelectorAll('.tmp'), function(b){
     b.addEventListener('click', function(){ trocar(b.dataset.t); });
   });
+
+
+  /* ---------------- música de fundo, por país ---------------- */
+  (function(){
+    var LISTAS = {
+      cl:[
+        {f:'cl-1', t:'No Frills Cumbia', a:'Kevin MacLeod', g:'cumbia instrumental', l:'CC BY 3.0', u:'https://commons.wikimedia.org/wiki/File:No_Frills_Cumbia_(ISRC_USUAN1100275).mp3'},
+        {f:'cl-3', t:'Taska junto ao riacho, em Colchane', a:'Eugenio Challapa · gravação Diegolar', g:'flauta aimara', l:'CC BY 4.0', u:'https://freesound.org/people/Diegolar/sounds/406906/'},
+        {f:'cl-2', t:'Rebajada Campanera', a:'ProtoplasmaKid', g:'cumbia instrumental', l:'CC BY-SA 4.0', u:'https://commons.wikimedia.org/wiki/File:Rebajada_Campanera.ogg'}],
+      ar:[
+        {f:'ar-3', t:'Siku em Cafayate, Salta', a:'músico não identificado · gravação Elmer_Tom', g:'siku andino', l:'CC0', u:'https://freesound.org/people/Elmer_Tom/sounds/787582/'},,],
+      uy:[
+        {f:'uy-1', t:'Pánico y sabor', a:'Capitán Ulkoma', g:'cumbia uruguaia', l:'CC BY-SA 4.0', u:'https://capitanulkoma.bandcamp.com/album/exceso-de-cumbia'},
+        {f:'uy-3', t:'Candombe entre os prédios, Montevidéu', a:'tamborileros · gravação ninoing', g:'candombe afro-uruguaio', l:'CC BY 4.0', u:'https://freesound.org/people/ninoing/sounds/698415/'},
+        {f:'uy-2', t:'El sueño de Carlos', a:'Capitán Ulkoma', g:'cumbia uruguaia', l:'CC BY-SA 4.0', u:'https://capitanulkoma.bandcamp.com/album/exceso-de-cumbia'},]
+    };
+    var NOME = {cl:'do Chile', ar:'da Argentina', uy:'do Uruguai'};
+    var bt = $('#musBt'), prox = $('#musProx'), cred = $('#musCred'), tx = $('#musTx');
+    var som = new Audio(); som.preload = 'none'; som.volume = .45;
+    var pais = 'cl', i = 0, ligado = false;
+    function faixa(){ return LISTAS[pais][i]; }
+    function mostrar(){
+      var m = faixa();
+      cred.innerHTML = '♪ Tocando: <b>'+m.t+'</b> · '+m.a+' · '+m.g+' · <a href="'+m.u+'" target="_blank" rel="noopener">'+m.l+'</a>';
+    }
+    function tocar(){
+      som.src = 'musica/'+faixa().f+'.mp3';
+      som.play().catch(function(){});
+      mostrar();
+    }
+    function ligar(v){
+      ligado = v;
+      bt.setAttribute('aria-pressed', v ? 'true' : 'false');
+      prox.hidden = cred.hidden = !v;
+      if (v) tocar(); else som.pause();
+    }
+    bt.addEventListener('click', function(){ ligar(!ligado); });
+    prox.addEventListener('click', function(){ i = (i+1) % LISTAS[pais].length; tocar(); });
+    som.addEventListener('ended', function(){ i = (i+1) % LISTAS[pais].length; tocar(); });
+    window.musTrocou = function(t){
+      pais = t; i = 0; tx.textContent = 'Música '+NOME[t];
+      if (ligado) tocar();
+    };
+  })();
 
   /* o veleiro na costa uruguaia */
   (function(){

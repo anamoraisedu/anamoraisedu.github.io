@@ -114,6 +114,12 @@
   /* ---------------- antes de subir ---------------- */
   .faixa-titulo{display:flex; align-items:center; gap:.7rem; margin:2rem 0 .9rem}
   .faixa-titulo h2{font-size:1.3rem; font-weight:700}
+  .vista{display:flex; gap:2px; background:var(--line); border-radius:100px; padding:3px; flex:none}
+  .vista[hidden]{display:none}
+  .vista button{font:inherit; font-family:Fredoka; font-weight:600; font-size:.8rem; cursor:pointer; border:0;
+    background:transparent; color:var(--ink-2); border-radius:100px; padding:.35rem .8rem}
+  .vista button[aria-pressed="true"]{background:var(--card); color:var(--ink); box-shadow:var(--sombra-sm)}
+  .vista button:focus-visible{outline:3px solid var(--cobre); outline-offset:1px}
   .faixa-titulo .risco{flex:1; height:5px; border-radius:3px; background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 24px)}
 
   .temporadas{display:flex; gap:.5rem; flex-wrap:wrap; margin:1.6rem 0 0}
@@ -611,6 +617,10 @@
 
   <div class="faixa-titulo">
     <h2 id="tit-trilha">⛰️ A escalada</h2><span class="risco"></span>
+    <div class="vista" id="vista" role="group" aria-label="Como ver o mapa">
+      <button type="button" data-v="cima" aria-pressed="true">Vista de cima</button>
+      <button type="button" data-v="lado" aria-pressed="false">Corte da montanha</button>
+    </div>
   </div>
 
   <div class="montanha">
@@ -658,6 +668,7 @@
       </g>
 
       <g id="cenaCL">
+      <g id="artLado">
       <!-- sol -->
       <circle cx="1070" cy="96" r="44" fill="#FFC233" opacity=".9"/>
       <g stroke="#FFC233" stroke-width="7" stroke-linecap="round" opacity=".75">
@@ -763,6 +774,9 @@
         <text x="420" y="474" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="500"
               fill="#7A6A52" opacity=".9">SANTIAGO · 550 m</text>
       </g>
+
+      </g>
+      <g id="artCima" style="display:none"></g>
 
       <!-- trilha -->
       <path id="trilha" d="M110 548 C 200 520, 270 500, 340 470 C 420 436, 480 414, 560 392
@@ -2457,14 +2471,155 @@ var AR_CURIOS = [
     el('path',{d:'M70 556 l0 -26 l20 26 Z',fill:'#FFFFFF'},b);
   })();
 
+  /* ---------------- vista de cima (mapa de jogo) ---------------- */
+  // posições de cada parada e curiosidade no mapa visto de cima; a altitude continua no rótulo
+  var CIMA_CL = {e1:[120,500], e2:[330,470], e3:[560,350], e4:[680,330], e42:[770,245], e5:[905,470], e6:[1075,160]};
+  var CIMA_CURIO = {'Igreja das pedras':[500,292], 'Casa de Moeda':[486,432], 'O centro a pé':[628,446],
+    'Belas Artes':[588,262], 'Biblioteca Nacional':[742,436], 'Um morro dentro da cidade':[656,244],
+    'Subir de manhã, descer de tarde':[958,232], 'Água gelada':[80,170], 'Daqui para o mundo':[262,584],
+    'Palavra escondida':[452,472], 'Dois nomes':[752,352], 'Um tratado':[420,248], 'Ainda hoje':[1036,566],
+    'O nome dele':[1140,330], 'Muita gente':[430,362]};
+  TRILHA.forEach(function(a){ if (CIMA_CL[a.id]) a.cima = CIMA_CL[a.id]; });
+  CURIOS.forEach(function(c){ if (CIMA_CURIO[c.q]) c.cima = CIMA_CURIO[c.q]; });
+  var TRILHA_CIMA = 'M120 500 C 200 525, 260 495, 330 470 C 420 440, 490 395, 560 350 C 610 318, 645 345, 680 330 '
+                  + 'C 720 315, 745 285, 770 245 C 810 300, 865 410, 905 470 C 960 420, 995 310, 1020 245 '
+                  + 'C 1040 205, 1058 180, 1075 160';
+  var VISTA = 'cima';
+  try{ VISTA = localStorage.getItem('vista') || 'cima'; }catch(e){}
+  function pos(o){ return (VISTA === 'cima' && o.cima) ? o.cima : [o.x, o.y]; }
+
+  function pico(g, x, y, s, cores, neve){
+    var N=[x+s*.05,y-s], E=[x+s*1.1,y+s*.1], S=[x+s*.1,y+s*.9], W=[x-s,y-s*.05], C=[x+s*.06,y-s*.04];
+    function tri(a,b,c,f){ el('polygon',{points:[a,b,c].map(function(p){return p.join(',');}).join(' '),fill:f},g); }
+    tri(C,N,E,cores[0]); tri(C,E,S,cores[1]); tri(C,S,W,cores[2]); tri(C,W,N,cores[3]);
+    if (neve){
+      var k=.42, n=function(p){ return [C[0]+(p[0]-C[0])*k, C[1]+(p[1]-C[1])*k]; };
+      tri(C,n(N),n(E),'#FFFFFF'); tri(C,n(E),n(S),'#D6E2EE'); tri(C,n(S),n(W),'#C4D3E3'); tri(C,n(W),n(N),'#EEF4FA');
+    }
+  }
+  function rotulo(g, x, y, txt, cor, tam, rot){
+    var t = el('text',{x:x, y:y, 'text-anchor':'middle', 'font-family':'Fredoka, sans-serif', 'font-weight':'600',
+      'font-size':tam||16, 'letter-spacing':'2', fill:cor, stroke:'rgba(255,255,255,.75)', 'stroke-width':4,
+      'paint-order':'stroke', 'stroke-linejoin':'round', opacity:.9}, g);
+    if (rot) t.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');
+    t.textContent = txt;
+  }
+  function desenhaCima(){
+    var g = $('#artCima'); if (g.childNodes.length) return;
+    var defs = el('defs',{},g);
+    var cp = el('clipPath',{id:'cidadeCima'},defs);
+    var BLOB = 'M470 258 C 520 200, 640 190, 740 214 C 805 234, 812 300, 792 360 C 772 430, 682 462, 590 457 C 500 452, 440 402, 440 340 C 440 300, 450 278, 470 258 Z';
+    el('path',{d:BLOB},cp);
+    // o chão do vale
+    el('rect',{x:0,y:0,width:1200,height:660,fill:'#CFE6A4'},g);
+    [[250,380,150,70,'#C2DD8C',-8],[370,520,170,80,'#BCD787',6],[220,560,130,64,'#D4E8A8',-4],[480,556,150,62,'#C6DF90',3],[600,500,120,50,'#D0E59F',-3]]
+      .forEach(function(f){ el('rect',{x:f[0],y:f[1],width:f[2],height:f[3],rx:16,fill:f[4],
+        transform:'rotate('+f[5]+' '+(f[0]+f[2]/2)+' '+(f[1]+f[3]/2)+')'},g); });
+    // vinhedos em fileiras, perto de Talagante
+    var vin = el('g',{stroke:'#77AE4A','stroke-width':3.2,'stroke-linecap':'round',opacity:.85},g);
+    for (var i=0;i<7;i++){ el('path',{d:'M372 '+(520+i*10)+' h150'},vin); el('path',{d:'M236 '+(392+i*9)+' h86'},vin); }
+    // a cordilheira: contrafortes e alta montanha
+    el('path',{d:'M790 0 L1200 0 L1200 660 L740 660 C 790 600, 760 520, 800 450 C 840 380, 770 300, 800 200 C 815 140, 780 60, 790 0 Z',fill:'#DCC79E'},g);
+    el('path',{d:'M880 0 L1200 0 L1200 660 L850 660 C 900 600, 870 520, 910 450 C 950 380, 890 300, 920 200 C 935 130, 880 60, 880 0 Z',fill:'#C7B0BE',opacity:.8},g);
+    // o Cajón: o vale do Maipo cortando a montanha
+    el('path',{d:'M1200 600 C 1100 565, 990 515, 905 478 C 860 458, 820 466, 790 486 L 798 520 C 838 500, 880 506, 915 522 C 990 556, 1100 598, 1200 636 Z',fill:'#BFD98A'},g);
+    // a neve do alto, onde fica El Colorado
+    el('path',{d:'M950 40 C 1040 6, 1160 16, 1200 34 L1200 270 C 1140 290, 1060 282, 1000 252 C 952 222, 926 120, 950 40 Z',fill:'#FFFFFF',opacity:.88},g);
+    var rock=['#E6D3C4','#B38F8F','#8F6F80','#CDB2B2'], verde=['#AED783','#70A84F','#5B9243','#8DC368'];
+    [[218,250,26],[252,330,22],[206,424,20],[244,168,24],[300,620,20]].forEach(function(p){ pico(g,p[0],p[1],p[2],verde,0); });
+    [[836,92,34,0],[884,170,40,0],[846,340,30,0],[872,256,34,0],[960,104,46,1],[1018,262,42,1],[1134,88,50,1],
+     [1158,236,44,1],[1104,350,44,1],[984,376,40,1],[1066,438,36,0],[1172,430,42,1],[996,626,40,0],[1124,640,44,1],
+     [956,566,30,0],[862,606,30,0],[1184,548,38,1],[1086,520,30,0]].forEach(function(p){ pico(g,p[0],p[1],p[2],rock,p[3]); });
+    // pistas de esqui e teleférico
+    var pist = el('g',{fill:'none',stroke:'#9CB7D1','stroke-width':4,'stroke-linecap':'round','stroke-dasharray':'1 10',opacity:.9},g);
+    el('path',{d:'M1110 60 C 1090 100, 1120 130, 1096 176'},pist); el('path',{d:'M1180 70 C 1150 120, 1170 170, 1130 214'},pist);
+    el('path',{d:'M1160 56 L1052 214',stroke:'#5E6E80','stroke-width':2.4,'stroke-dasharray':'6 6'},g);
+    // o oceano Pacífico
+    el('path',{d:'M0 0 L182 0 C 162 80, 212 140, 187 222 C 162 302, 207 362, 182 442 C 162 522, 212 592, 197 660 L0 660 Z',fill:'#8FE1E6'},g);
+    el('path',{d:'M0 0 L164 0 C 144 80, 194 140, 169 222 C 144 302, 189 362, 164 442 C 144 522, 194 592, 179 660 L0 660 Z',fill:'#18B4BE'},g);
+    el('path',{d:'M164 0 C 144 80, 194 140, 169 222 C 144 302, 189 362, 164 442 C 144 522, 194 592, 179 660',fill:'none',stroke:'#FFFFFF','stroke-width':3,opacity:.7},g);
+    var ond = el('g',{fill:'none',stroke:'#CFF6F8','stroke-width':3.5,'stroke-linecap':'round',opacity:.75},g);
+    [[30,90],[80,200],[24,420],[96,560],[40,640],[110,40]].forEach(function(p){ el('path',{d:'M'+p[0]+' '+p[1]+' q12 -8 24 0 q12 8 24 0'},ond); });
+    // os rios: Maipo e Mapocho
+    var rio = function(d,w){ el('path',{d:d,fill:'none',stroke:'#4FB8D6','stroke-width':w+4,'stroke-linecap':'round',opacity:.55},g);
+                             el('path',{d:d,fill:'none',stroke:'#7AD3EA','stroke-width':w,'stroke-linecap':'round'},g); };
+    rio('M1200 618 C 1100 580, 990 530, 905 492 C 830 462, 770 512, 690 528 C 570 552, 430 566, 340 548 C 270 534, 222 566, 186 612',8);
+    rio('M884 108 C 830 190, 772 252, 712 286 C 650 318, 570 330, 506 362 C 446 392, 404 470, 366 540',5);
+    // Santiago, vista de cima: quadras e telhados
+    el('path',{d:BLOB,fill:'#E9E1CF'},g);
+    var cid = el('g',{'clip-path':'url(#cidadeCima)'},g);
+    var ruas = el('g',{stroke:'#D2C6AD','stroke-width':2},cid);
+    for (var x=440;x<820;x+=22) el('path',{d:'M'+x+' 180 V 470'},ruas);
+    for (var y=190;y<470;y+=22) el('path',{d:'M430 '+y+' H 820'},ruas);
+    var tel=['#DB8F6C','#C9BBA5','#B6C3CE','#E3B17C','#D7A08A'], semente=7;
+    function rnd(){ semente = (semente*9301+49297)%233280; return semente/233280; }
+    for (var bx=444;bx<816;bx+=22) for (var by=194;by<466;by+=22){
+      if (rnd()<.55) el('rect',{x:bx+3+rnd()*3,y:by+3+rnd()*3,width:9+rnd()*5,height:9+rnd()*5,rx:1.5,fill:tel[Math.floor(rnd()*tel.length)],opacity:.9},cid);
+    }
+    // o Cerro Santa Lucía, verde no meio da cidade
+    el('ellipse',{cx:682,cy:330,rx:54,ry:46,fill:'#7DB35C'},g);
+    el('ellipse',{cx:690,cy:322,rx:34,ry:28,fill:'#94C46F'},g);
+    // La Moneda, com o pátio
+    el('rect',{x:514,y:384,width:40,height:26,rx:2,fill:'#F3EEE2',stroke:'#C3B9A6','stroke-width':2},g);
+    el('rect',{x:526,y:392,width:16,height:10,fill:'#D8CDB6'},g);
+    // rótulos do mapa
+    rotulo(g, 58, 600, 'OCEANO PACÍFICO', '#0A6E76', 17, -90);
+    rotulo(g, 400, 642, 'VALE CENTRAL', '#4E7A35', 16);
+    rotulo(g, 620, 486, 'SANTIAGO · 550 m', '#7A6A52', 14);
+    rotulo(g, 1010, 600, 'CAJÓN DEL MAIPO', '#5E5A72', 13, -22);
+    rotulo(g, 1040, 652, 'CORDILHEIRA DOS ANDES', '#6B5A88', 15);
+    // rosa dos ventos
+    var rv = el('g',{transform:'translate(300,80)'},g);
+    el('circle',{r:26,fill:'#FFFFFF',opacity:.85,stroke:'#C9B79A','stroke-width':2},rv);
+    el('path',{d:'M0 -20 L7 2 L0 -3 L-7 2 Z',fill:'#D9442B'},rv);
+    el('path',{d:'M0 20 L7 -2 L0 3 L-7 -2 Z',fill:'#9AA8B6'},rv);
+    var tn = el('text',{y:-30,'text-anchor':'middle','font-family':'Fredoka, sans-serif','font-weight':'600','font-size':13,fill:'#7A6A52'},rv); tn.textContent='N';
+    // a estrada por baixo da trilha
+    el('path',{d:TRILHA_CIMA,fill:'none',stroke:'#E1CC9C','stroke-width':34,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},g);
+    el('path',{d:TRILHA_CIMA,fill:'none',stroke:'#F7E9C4','stroke-width':26,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  }
+
+  var TRILHA_LADO = null;
+  function aplicarVista(v){
+    VISTA = v;
+    try{ localStorage.setItem('vista', v); }catch(e){}
+    var cima = v === 'cima';
+    if (cima) desenhaCima();
+    $('#artCima').style.display = cima ? '' : 'none';
+    $('#artLado').style.display = cima ? 'none' : '';
+    $('#enfeites').style.display = cima ? 'none' : '';
+    var t = $('#trilha'); if (TRILHA_LADO === null) TRILHA_LADO = t.getAttribute('d');
+    t.setAttribute('d', cima ? TRILHA_CIMA : TRILHA_LADO);
+    t.setAttribute('stroke', cima ? '#C98A3E' : '#FFFFFF');
+    [].forEach.call(document.querySelectorAll('#vista button'), function(b){
+      b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false');
+    });
+    $('#mapa').setAttribute('aria-label', cima
+      ? 'Mapa do Chile visto de cima, do oceano Pacífico à neve de El Colorado, com as aulas da trilha'
+      : 'Corte da cordilheira do Chile, do oceano Pacífico aos 3.330 metros, com as aulas da trilha');
+    if (window.desenhaCurios && window.desenhaEstacoesPronto){ desenhaCurios(); desenhaEstacoes(TRILHA, '#estacoes'); }
+    window.vistaTrocou && vistaTrocou(window.TEMPORADA_ATUAL || 'cl');
+  }
+  window.vistaTrocou = function(t){
+    window.TEMPORADA_ATUAL = t;
+    $('#vista').hidden = t !== 'cl';
+    if (t === 'cl') document.querySelector('.legenda-alt').style.display = VISTA === 'cima' ? 'none' : '';
+  };
+  [].forEach.call(document.querySelectorAll('#vista button'), function(b){
+    b.addEventListener('click', function(){ if (b.dataset.v !== VISTA) aplicarVista(b.dataset.v); });
+  });
+  aplicarVista(VISTA);
+
   /* ---------------- pontos de curiosidade ---------------- */
-  (function(){
+  function desenhaCurios(){
+    ['#pontos','#pontosAR','#pontosUY'].forEach(function(s){ $(s).innerHTML = ''; });
     var g = $('#pontos');
     CURIOS.concat(AR_CURIOS, UY_CURIOS).forEach(function(c,i){
+      var P = pos(c);
       var a = el('g',{class:'curio', tabindex:'0', role:'button',
                       'aria-label':'Descubra: '+c.q}, c.uy ? $('#pontosUY') : (c.ar ? $('#pontosAR') : g));
-      el('circle',{cx:c.x,cy:c.y,r:21,fill:c.c,stroke:'#fff','stroke-width':5},a);
-      var gi = el('g',{transform:'translate('+c.x+','+c.y+')', fill:'none', stroke:'#fff',
+      el('circle',{cx:P[0],cy:P[1],r:21,fill:c.c,stroke:'#fff','stroke-width':5},a);
+      var gi = el('g',{transform:'translate('+P[0]+','+P[1]+')', fill:'none', stroke:'#fff',
                       'stroke-width':'2.4','stroke-linecap':'round','stroke-linejoin':'round',
                       'pointer-events':'none'},a);
       gi.innerHTML = ICO_CURIO[c.ic] || ICO_CURIO.fala;
@@ -2475,33 +2630,36 @@ var AR_CURIOS = [
       var an = el('animate',{attributeName:'r', values:'21;24;21', dur:(2.6+i*0.3)+'s',
                              repeatCount:'indefinite'}, a.firstChild);
     });
-  })();
+  }
+  window.desenhaCurios = desenhaCurios;
+  desenhaCurios();
 
   /* ---------------- estações da trilha ---------------- */
   function desenhaEstacoes(lista, destino){
     var g = $(destino); g.innerHTML = '';
     lista.forEach(function(a){
+      var P = pos(a), X = P[0], Y = P[1];
       var k = el('g',{class:'estacao', tabindex:'0', role:'button',
                       'aria-label':'Aula '+a.n+': '+a.h}, g);
-      el('circle',{class:'halo', cx:a.x, cy:a.y, r:40, fill:a.cor},k);
-      el('circle',{class:'bolha', cx:a.x, cy:a.y, r:34, fill:a.cor, stroke:'#fff','stroke-width':6},k);
+      el('circle',{class:'halo', cx:X, cy:Y, r:40, fill:a.cor},k);
+      el('circle',{class:'bolha', cx:X, cy:Y, r:34, fill:a.cor, stroke:'#fff','stroke-width':6},k);
       // ícone dentro da bolha
-      var fo = el('g',{transform:'translate('+(a.x-15)+','+(a.y-15)+') scale(1.25)'},k);
+      var fo = el('g',{transform:'translate('+(X-15)+','+(Y-15)+') scale(1.25)'},k);
       fo.innerHTML = '<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICO[a.ico]+'</g>';
-      var r = el('text',{class:'rot', x:a.x, y:a.y+62,'text-anchor':'middle','font-size':'21',fill:'#16304F'},k);
+      var r = el('text',{class:'rot', x:X, y:Y+62,'text-anchor':'middle','font-size':'21',fill:'#16304F'},k);
       r.textContent = a.n;
-      var al = el('text',{class:'alt', x:a.x, y:a.y+84,'text-anchor':'middle','font-size':'17',fill:'#4A6886'},k);
+      var al = el('text',{class:'alt', x:X, y:Y+84,'text-anchor':'middle','font-size':'17',fill:'#4A6886'},k);
       al.textContent = a.alt;
       // paradas desenhadas sobre o céu ganham contorno claro para o número aparecer
-      if (a.ceu) [r, al].forEach(function(t){
+      if (a.ceu || (VISTA === 'cima' && a.cima)) [r, al].forEach(function(t){
         t.setAttribute('stroke','#FFFFFF'); t.setAttribute('stroke-width','6');
         t.setAttribute('stroke-linejoin','round'); t.setAttribute('paint-order','stroke');
       });
-      var ok = el('circle',{cx:a.x+26, cy:a.y-26, r:13, fill:'#6BCB4F', stroke:'#fff','stroke-width':4,
+      var ok = el('circle',{cx:X+26, cy:Y-26, r:13, fill:'#6BCB4F', stroke:'#fff','stroke-width':4,
                             opacity: vistos[a.id] ? 1 : 0, 'data-ok':a.id},k);
       // paradas ainda sem gravação ficam pontilhadas
       if (a.planejada){
-        el('circle',{cx:a.x, cy:a.y, r:35, fill:'none', stroke:'#fff','stroke-width':5,
+        el('circle',{cx:X, cy:Y, r:35, fill:'none', stroke:'#fff','stroke-width':5,
                      'stroke-dasharray':'8 9', opacity:.95},k);
         k.querySelector('.bolha').setAttribute('opacity','.4');
       }
@@ -2512,6 +2670,7 @@ var AR_CURIOS = [
   desenhaEstacoes(TRILHA, '#estacoes');
   desenhaEstacoes(AR_TRILHA, '#estacoesAR');
   desenhaEstacoes(UY_TRILHA, '#estacoesUY');
+  window.desenhaEstacoesPronto = true;
 
   /* ---------------- nuvens ---------------- */
   // segundo clique no mesmo ponto fecha a nuvem; sem clique, ela some no tempo de sempre
@@ -2985,6 +3144,7 @@ var AR_CURIOS = [
       b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false');
     });
     if (window.musTrocou) musTrocou(t);
+    if (window.vistaTrocou) vistaTrocou(t);
     // os cartões entram com o mesmo movimento da abertura
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
       document.querySelectorAll('.mochila').forEach(function(e,i){

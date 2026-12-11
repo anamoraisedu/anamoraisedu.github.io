@@ -618,8 +618,8 @@
   <div class="faixa-titulo">
     <h2 id="tit-trilha">⛰️ A escalada</h2><span class="risco"></span>
     <div class="vista" id="vista" role="group" aria-label="Como ver o mapa">
-      <button type="button" data-v="cima" aria-pressed="true">Vista de cima</button>
-      <button type="button" data-v="lado" aria-pressed="false">Corte da montanha</button>
+      <button type="button" data-v="cima" aria-pressed="true" title="Mapa: a região vista de cima, como num voo">Mapa</button>
+      <button type="button" data-v="lado" aria-pressed="false" title="Perfil topográfico: o relevo cortado e visto de lado, com a altitude">Perfil topográfico</button>
     </div>
   </div>
 
@@ -794,6 +794,7 @@
 
       <!-- ===== cenário Uruguai ===== -->
       <g id="cenaUY" style="display:none">
+        <g id="artLadoUY">
         <circle cx="1090" cy="100" r="40" fill="#FFC233" opacity=".9"/>
         <g opacity=".8" fill="#fff">
           <ellipse cx="340" cy="130" rx="46" ry="22"/><ellipse cx="386" cy="138" rx="30" ry="16"/>
@@ -841,6 +842,9 @@
           <text x="600" y="652" text-anchor="middle" font-size="13" fill="#5E7E6E">a cor muda no caminho</text>
         </g>
 
+        </g>
+        <g id="artCimaUY" style="display:none"></g>
+
         <!-- a trilha pela costa -->
         <path id="trilhaUY"
               d="M140 442 C 260 450, 360 456, 480 464 C 600 472, 700 478, 790 482
@@ -859,6 +863,7 @@
 
       <!-- ===== cenário Argentina ===== -->
       <g id="cenaAR" style="display:none">
+        <g id="artLadoAR">
         <!-- sol -->
         <circle cx="1080" cy="104" r="40" fill="#FFC233" opacity=".9"/>
         <g stroke="#FFC233" stroke-width="6" stroke-linecap="round" opacity=".7">
@@ -925,6 +930,9 @@
           <text x="1090" y="630" text-anchor="middle" font-size="18" fill="#2F6B22">URUGUAI</text>
         </g>
 
+        </g>
+        <g id="artCimaAR" style="display:none"></g>
+
         <!-- a trilha: desce e depois corre plana -->
         <path id="trilhaAR"
               d="M92 354 C 140 312, 172 182, 210 134 C 258 200, 300 388, 352 478
@@ -940,7 +948,7 @@
           <path d="M0 -12 L0 -22" stroke="#3B3B3B" stroke-width="2.4"/>
         </g>
 
-        <path d="M640 512 C 650 460, 690 420, 712 392" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18" opacity=".85"/>
+        <path id="ramoAR" d="M640 512 C 650 460, 690 420, 712 392" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18" opacity=".85"/>
         <g id="pontosAR"></g>
         <g id="estacoesAR"></g>
       </g>
@@ -2504,8 +2512,7 @@ var AR_CURIOS = [
     if (rot) t.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');
     t.textContent = txt;
   }
-  function desenhaCima(){
-    var g = $('#artCima'); if (g.childNodes.length) return;
+  function cimaCL(g){
     var defs = el('defs',{},g);
     var cp = el('clipPath',{id:'cidadeCima'},defs);
     var BLOB = 'M470 258 C 520 200, 640 190, 740 214 C 805 234, 812 300, 792 360 C 772 430, 682 462, 590 457 C 500 452, 440 402, 440 340 C 440 300, 450 278, 470 258 Z';
@@ -2579,36 +2586,211 @@ var AR_CURIOS = [
     el('path',{d:TRILHA_CIMA,fill:'none',stroke:'#F7E9C4','stroke-width':26,'stroke-linecap':'round','stroke-linejoin':'round'},g);
   }
 
-  var TRILHA_LADO = null;
+  // Argentina e Uruguai vistos de cima
+  var CIMA_AR = {a0:[80,470], a7:[180,200], a6:[340,340], a8:[560,420], a1:[860,390], a1b:[770,470], a5:[790,230], a2:[1000,330]};
+  var CIMA_UY = {u1:[160,395], u2:[480,425], u3:[790,440], u4:[1075,520]};
+  var CIMA_CURIO_AR = {'Terra que vira ilha':[880,140], 'O cavalo mudou a pampa':[470,540], 'Corrente no porta-malas, por lei':[262,150],
+    '220 km de largura':[1120,400], 'Um país refeito':[680,500], 'Laburar':[920,510], 'Pampa':[640,300], '6.961 metros':[100,130], 'Água é lei':[430,300]};
+  var CIMA_CURIO_UY = {'A pé entre dois mundos':[1160,540], 'Oito donos':[200,250], 'Tambor que resistiu':[560,320], '500 metros e só':[880,250],
+    'Aqui ele não vem':[700,160], 'Mais vacas que gente':[360,220], 'Portunhol de fronteira':[1080,110], 'Banda Oriental':[260,100]};
+  AR_TRILHA.forEach(function(a){ if (CIMA_AR[a.id]) a.cima = CIMA_AR[a.id]; });
+  UY_TRILHA.forEach(function(a){ if (CIMA_UY[a.id]) a.cima = CIMA_UY[a.id]; });
+  AR_CURIOS.forEach(function(c){ if (CIMA_CURIO_AR[c.q]) c.cima = CIMA_CURIO_AR[c.q]; });
+  UY_CURIOS.forEach(function(c){ if (CIMA_CURIO_UY[c.q]) c.cima = CIMA_CURIO_UY[c.q]; });
+  var TRILHA_CIMA_AR = 'M80 470 C 100 380, 140 260, 180 200 C 230 240, 290 300, 340 340 C 420 400, 480 430, 560 420 '
+                     + 'C 680 400, 780 400, 860 390 C 870 330, 830 270, 790 230 C 860 250, 940 300, 1000 330';
+  var RAMO_CIMA_AR = 'M860 390 C 830 430, 800 450, 770 470';
+  var TRILHA_CIMA_UY = 'M160 395 C 260 400, 380 420, 480 425 C 600 432, 700 440, 790 440 C 900 444, 1000 450, 1048 474 '
+                     + 'C 1068 486, 1078 500, 1075 520';
+
+  function rioCima(g, d, w){
+    el('path',{d:d,fill:'none',stroke:'#4FB8D6','stroke-width':w+4,'stroke-linecap':'round',opacity:.55},g);
+    el('path',{d:d,fill:'none',stroke:'#7AD3EA','stroke-width':w,'stroke-linecap':'round'},g);
+  }
+  function rosaCima(g, x, y){
+    var rv = el('g',{transform:'translate('+x+','+y+')'},g);
+    el('circle',{r:26,fill:'#FFFFFF',opacity:.85,stroke:'#C9B79A','stroke-width':2},rv);
+    el('path',{d:'M0 -20 L7 2 L0 -3 L-7 2 Z',fill:'#D9442B'},rv);
+    el('path',{d:'M0 20 L7 -2 L0 3 L-7 -2 Z',fill:'#9AA8B6'},rv);
+    var tn = el('text',{y:-30,'text-anchor':'middle','font-family':'Fredoka, sans-serif','font-weight':'600','font-size':13,fill:'#7A6A52'},rv);
+    tn.textContent = 'N';
+  }
+  function estradaCima(g, d){
+    el('path',{d:d,fill:'none',stroke:'#E1CC9C','stroke-width':34,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},g);
+    el('path',{d:d,fill:'none',stroke:'#F7E9C4','stroke-width':26,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  }
+  // uma cidade vista de cima: o contorno, as ruas em grade e os telhados
+  function cidadeCima(g, id, d, box, semente, passo){
+    passo = passo || 22;
+    var cp = el('clipPath',{id:id}, el('defs',{},g));
+    el('path',{d:d},cp);
+    el('path',{d:d,fill:'#E9E1CF'},g);
+    var cid = el('g',{'clip-path':'url(#'+id+')'},g);
+    var ruas = el('g',{stroke:'#D2C6AD','stroke-width':2},cid);
+    for (var x=box[0];x<box[2];x+=passo) el('path',{d:'M'+x+' '+box[1]+' V '+box[3]},ruas);
+    for (var y=box[1];y<box[3];y+=passo) el('path',{d:'M'+box[0]+' '+y+' H '+box[2]},ruas);
+    var tel=['#DB8F6C','#C9BBA5','#B6C3CE','#E3B17C','#D7A08A'];
+    function rnd(){ semente = (semente*9301+49297)%233280; return semente/233280; }
+    for (var bx=box[0]+4;bx<box[2];bx+=passo) for (var by=box[1]+4;by<box[3];by+=passo){
+      if (rnd()<.55) el('rect',{x:bx+3+rnd()*3,y:by+3+rnd()*3,width:(passo-13)+rnd()*5,height:(passo-13)+rnd()*5,rx:1.5,
+        fill:tel[Math.floor(rnd()*tel.length)],opacity:.9},cid);
+    }
+  }
+  function vacaCima(g, x, y){
+    var v = el('g',{transform:'translate('+x+','+y+')'},g);
+    el('ellipse',{rx:9,ry:5.5,fill:'#FFFFFF',stroke:'#6B4A33','stroke-width':1.2},v);
+    el('circle',{cx:-2,cy:-1,r:2.4,fill:'#6B4A33'},v);
+    el('circle',{cx:10,cy:0,r:3.4,fill:'#6B4A33'},v);
+  }
+  function vinhasCima(g, x, y, w, n, gap){
+    var vin = el('g',{stroke:'#77AE4A','stroke-width':3.2,'stroke-linecap':'round',opacity:.9},g);
+    for (var i=0;i<n;i++) el('path',{d:'M'+x+' '+(y+i*gap)+' h'+w},vin);
+  }
+  var ROCHA = ['#E6D3C4','#B38F8F','#8F6F80','#CDB2B2'], MORRO_VERDE = ['#AED783','#70A84F','#5B9243','#8DC368'];
+
+  function cimaAR(g){
+    el('rect',{x:0,y:0,width:1200,height:660,fill:'#CFE6A4'},g);
+    // a pampa: lavouras em quadros
+    var cor = ['#C2DD8C','#E3DD95','#B9D681','#D8E7A6','#EAD98C'], k = 0;
+    for (var fx=450; fx<720; fx+=56) for (var fy=250; fy<620; fy+=52){
+      el('rect',{x:fx,y:fy,width:50,height:46,rx:4,fill:cor[(k++)%cor.length],opacity:.9},g);
+    }
+    // o pé da montanha, seco
+    el('path',{d:'M0 0 L420 0 C 400 90, 440 170, 410 250 C 380 330, 440 420, 400 500 C 380 560, 420 620, 400 660 L0 660 Z',fill:'#E6D2A2'},g);
+    // os Andes
+    el('path',{d:'M0 0 L250 0 C 230 100, 270 190, 240 280 C 210 370, 260 460, 230 560 C 220 600, 240 640, 236 660 L0 660 Z',fill:'#C7B0BE',opacity:.85},g);
+    [[40,80,30,1],[110,300,36,1],[40,380,30,1],[150,560,30,0],[40,600,30,1],[210,420,26,0],[230,90,30,1],[120,40,26,1]].forEach(function(p){ pico(g,p[0],p[1],p[2],ROCHA,p[3]); });
+    pico(g,180,200,64,ROCHA,1);   // o Aconcágua
+    // o rio Mendoza descendo até o oásis
+    rioCima(g,'M210 470 C 260 420, 290 380, 330 360',5);
+    // o oásis de Mendoza: verde só onde chega a água
+    el('ellipse',{cx:360,cy:350,rx:70,ry:58,fill:'#A9D46F'},g);
+    vinhasCima(g,316,326,70,6,10);
+    // o rio Paraná, o delta e o Río de la Plata
+    rioCima(g,'M690 0 C 700 60, 730 110, 760 150',12);
+    el('path',{d:'M730 130 C 790 130, 860 160, 890 205 L 880 320 C 840 320, 780 300, 740 270 C 720 220, 715 170, 730 130 Z',fill:'#B8996C'},g);
+    var ilha = el('g',{fill:'#8FD96F'},g);
+    [[760,170,20,8],[805,190,26,9],[850,215,20,7],[770,225,24,8],[820,250,28,9],[858,285,18,7],[790,280,16,6]].forEach(function(e){
+      el('ellipse',{cx:e[0],cy:e[1],rx:e[2],ry:e[3],transform:'rotate(28 '+e[0]+' '+e[1]+')'},ilha);
+    });
+    el('path',{d:'M860 200 C 940 200, 1060 186, 1200 210 L1200 520 C 1080 480, 960 420, 870 330 Z',fill:'url(#aguaUY)'},g);
+    var ond = el('g',{fill:'none',stroke:'#E8D7B8','stroke-width':3,'stroke-linecap':'round',opacity:.6},g);
+    [[960,260],[1060,300],[1120,250],[1080,420]].forEach(function(p){ el('path',{d:'M'+p[0]+' '+p[1]+' q12 -8 24 0 q12 8 24 0'},ond); });
+    // a margem uruguaia, do outro lado
+    el('path',{d:'M880 0 L1200 0 L1200 210 C 1060 186, 940 200, 860 200 C 880 150, 870 60, 880 0 Z',fill:'#A9D58A'},g);
+    el('circle',{cx:1012,cy:178,r:7,fill:'#E9E1CF',stroke:'#C3B9A6','stroke-width':2},g);
+    // Buenos Aires
+    cidadeCima(g,'cidadeBA','M720 380 C 760 340, 830 330, 880 345 C 910 390, 900 470, 860 520 C 800 560, 720 545, 700 490 C 690 450, 700 410, 720 380 Z',[690,320,910,570],11,20);
+    el('rect',{x:768,y:404,width:4,height:18,fill:'#FFFFFF',stroke:'#9AA8B6','stroke-width':1.2},g);  // o Obelisco
+    // gado pela pampa
+    [[500,470],[540,600],[610,560],[660,260],[600,300]].forEach(function(p){ vacaCima(g,p[0],p[1]); });
+    rotulo(g, 30, 360, 'CORDILHEIRA DOS ANDES', '#6B5A88', 15, -90);
+    rotulo(g, 360, 282, 'MENDOZA', '#4E7A35', 13);
+    rotulo(g, 590, 640, 'PAMPA', '#4E7A35', 18);
+    rotulo(g, 820, 112, 'DELTA DO PARANÁ', '#7A5A34', 12);
+    rotulo(g, 1080, 470, 'RÍO DE LA PLATA', '#6E5432', 15, 28);
+    rotulo(g, 800, 590, 'BUENOS AIRES', '#7A6A52', 14);
+    rotulo(g, 1080, 90, 'URUGUAI', '#2F6B22', 17);
+    rotulo(g, 1012, 160, 'Colonia', '#2F6B22', 12);
+    rosaCima(g, 300, 600);
+    estradaCima(g, TRILHA_CIMA_AR); estradaCima(g, RAMO_CIMA_AR);
+  }
+
+  function cimaUY(g){
+    el('rect',{x:0,y:0,width:1200,height:660,fill:'#C3DE9E'},g);
+    // as coxilhas, o relevo suave
+    var cx = el('g',{fill:'#B2D58C',opacity:.8},g);
+    [[300,180,140,46],[620,230,160,50],[930,160,130,44],[460,330,120,34],[1020,330,120,40],[160,290,90,30]].forEach(function(e){
+      el('ellipse',{cx:e[0],cy:e[1],rx:e[2],ry:e[3]},cx);
+    });
+    var cor = ['#D6E7A9','#E6DE9C','#BCD98C'], k=0;
+    [[400,250],[456,262],[700,320],[756,316],[580,140],[260,330]].forEach(function(p){
+      el('rect',{x:p[0],y:p[1],width:50,height:40,rx:4,fill:cor[(k++)%3],opacity:.9},g);
+    });
+    // a fronteira com o Brasil
+    el('path',{d:'M960 0 C 1020 40, 1100 50, 1200 40',fill:'none',stroke:'#8A7A62','stroke-width':2.5,'stroke-dasharray':'8 7',opacity:.8},g);
+    // os cerros, marcos da costa
+    [[880,300,30],[800,390,22],[960,380,20],[540,380,16]].forEach(function(p){ pico(g,p[0],p[1],p[2],MORRO_VERDE,0); });
+    // o rio Uruguai, na divisa oeste
+    el('path',{d:'M0 0 L70 0 C 60 100, 90 220, 60 340 L0 340 Z',fill:'#B08A5E'},g);
+    // a água: barro a oeste, mar a leste
+    var COSTA = 'M0 330 C 100 360, 200 395, 320 415 C 480 440, 640 452, 800 460 C 900 466, 990 468, 1040 470 '
+              + 'C 1060 520, 1060 580, 1076 590 C 1094 580, 1100 520, 1110 488 C 1140 476, 1170 470, 1200 466';
+    el('path',{d:COSTA+' L1200 660 L0 660 Z',fill:'url(#aguaUY)'},g);
+    el('path',{d:COSTA,fill:'none',stroke:'#E8DCB4','stroke-width':6,opacity:.9},g);
+    var ond = el('g',{fill:'none',stroke:'#FFFFFF','stroke-width':3,'stroke-linecap':'round',opacity:.45},g);
+    [[160,520],[420,560],[700,540],[960,600],[1140,560]].forEach(function(p){ el('path',{d:'M'+p[0]+' '+p[1]+' q12 -8 24 0 q12 8 24 0'},ond); });
+    // as cidades da costa
+    cidadeCima(g,'cidadeCOL','M120 360 C 140 345, 190 350, 205 372 C 210 392, 190 400, 160 396 C 130 392, 112 378, 120 360 Z',[110,340,215,405],5,14);
+    cidadeCima(g,'cidadeMVD','M400 400 C 420 350, 520 340, 570 370 C 600 400, 580 430, 560 440 C 500 436, 440 430, 405 426 C 396 418, 396 410, 400 400 Z',[390,330,610,445],9,18);
+    pico(g,392,440,16,MORRO_VERDE,0);    // o Cerro de Montevidéu
+    cidadeCima(g,'cidadePIR','M760 432 C 770 412, 820 410, 830 432 C 832 450, 820 458, 790 457 C 768 456, 756 446, 760 432 Z',[750,405,835,460],3,14);
+    cidadeCima(g,'cidadePDE','M1046 478 C 1060 476, 1098 478, 1104 494 C 1100 530, 1094 560, 1078 580 C 1066 566, 1058 520, 1046 478 Z',[1040,470,1110,585],13,12);
+    // gado nos campos
+    [[300,240],[340,270],[640,190],[680,210],[960,240],[220,200],[760,250]].forEach(function(p){ vacaCima(g,p[0],p[1]); });
+    rotulo(g, 34, 170, 'ARGENTINA', '#7A5A34', 13, -90);
+    rotulo(g, 600, 90, 'URUGUAI', '#3F6B2A', 22);
+    rotulo(g, 1120, 24, 'BRASIL', '#6B5A44', 13);
+    rotulo(g, 160, 330, 'Colonia', '#5E5A44', 12);
+    rotulo(g, 480, 336, 'Montevidéu', '#5E5A44', 13);
+    rotulo(g, 790, 402, 'Piriápolis', '#5E5A44', 12);
+    rotulo(g, 1110, 446, 'Punta del Este', '#5E5A44', 12);
+    rotulo(g, 300, 630, 'RÍO DE LA PLATA · água de rio', '#6E5432', 14);
+    rotulo(g, 940, 646, 'OCEANO ATLÂNTICO · água de mar', '#0A6E76', 14);
+    rotulo(g, 1020, 620, 'Mansa', '#6E5432', 11);
+    rotulo(g, 1140, 620, 'Brava', '#0A6E76', 11);
+    rosaCima(g, 1150, 160);
+    estradaCima(g, TRILHA_CIMA_UY);
+  }
+
+  var VCFG = {
+    cl:{lado:'#artLado', cima:'#artCima', trilha:'#trilha', d:TRILHA_CIMA, cor:'#C98A3E',
+        ariaCima:'Mapa do Chile visto de cima, do oceano Pacífico à neve de El Colorado, com as aulas da trilha',
+        ariaLado:'Perfil topográfico do Chile, do oceano Pacífico aos 3.330 metros, com as aulas da trilha'},
+    ar:{lado:'#artLadoAR', cima:'#artCimaAR', trilha:'#trilhaAR', d:TRILHA_CIMA_AR, cor:'#C98A3E', desenha:cimaAR,
+        ariaCima:'Mapa da Argentina visto de cima, dos Andes ao Río de la Plata, com as aulas da trilha',
+        ariaLado:'Perfil topográfico da Argentina, do Aconcágua ao Río de la Plata, com as aulas da trilha'},
+    uy:{lado:'#artLadoUY', cima:'#artCimaUY', trilha:'#trilhaUY', d:TRILHA_CIMA_UY, cor:'#C98A3E', desenha:cimaUY,
+        ariaCima:'Mapa da costa do Uruguai vista de cima, de Colonia a Punta del Este, com as aulas da trilha',
+        ariaLado:'Perfil da costa do Uruguai, do rio ao mar, com as aulas da trilha'}
+  };
+  VCFG.cl.desenha = function(g){ cimaCL(g); };
   function aplicarVista(v){
     VISTA = v;
     try{ localStorage.setItem('vista', v); }catch(e){}
     var cima = v === 'cima';
-    if (cima) desenhaCima();
-    $('#artCima').style.display = cima ? '' : 'none';
-    $('#artLado').style.display = cima ? 'none' : '';
+    Object.keys(VCFG).forEach(function(k){
+      var c = VCFG[k], gc = $(c.cima), t = $(c.trilha);
+      if (cima && !gc.childNodes.length) c.desenha(gc);
+      gc.style.display = cima ? '' : 'none';
+      $(c.lado).style.display = cima ? 'none' : '';
+      if (!c.dLado) c.dLado = t.getAttribute('d');
+      t.setAttribute('d', cima ? c.d : c.dLado);
+      t.setAttribute('stroke', cima ? c.cor : '#FFFFFF');
+    });
+    var r = $('#ramoAR'); if (!r.dataset.lado) r.dataset.lado = r.getAttribute('d');
+    r.setAttribute('d', cima ? RAMO_CIMA_AR : r.dataset.lado);
+    r.setAttribute('stroke', cima ? '#C98A3E' : '#FFFFFF');
     $('#enfeites').style.display = cima ? 'none' : '';
-    var t = $('#trilha'); if (TRILHA_LADO === null) TRILHA_LADO = t.getAttribute('d');
-    t.setAttribute('d', cima ? TRILHA_CIMA : TRILHA_LADO);
-    t.setAttribute('stroke', cima ? '#C98A3E' : '#FFFFFF');
     [].forEach.call(document.querySelectorAll('#vista button'), function(b){
       b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false');
     });
-    $('#mapa').setAttribute('aria-label', cima
-      ? 'Mapa do Chile visto de cima, do oceano Pacífico à neve de El Colorado, com as aulas da trilha'
-      : 'Corte da cordilheira do Chile, do oceano Pacífico aos 3.330 metros, com as aulas da trilha');
-    if (window.desenhaCurios && window.desenhaEstacoesPronto){ desenhaCurios(); desenhaEstacoes(TRILHA, '#estacoes'); }
-    window.vistaTrocou && vistaTrocou(window.TEMPORADA_ATUAL || 'cl');
+    if (window.desenhaCurios && window.desenhaEstacoesPronto){
+      desenhaCurios();
+      desenhaEstacoes(TRILHA, '#estacoes'); desenhaEstacoes(AR_TRILHA, '#estacoesAR'); desenhaEstacoes(UY_TRILHA, '#estacoesUY');
+    }
+    vistaTrocou(TEMPORADA);
   }
   window.vistaTrocou = function(t){
-    window.TEMPORADA_ATUAL = t;
-    $('#vista').hidden = t !== 'cl';
-    if (t === 'cl') document.querySelector('.legenda-alt').style.display = VISTA === 'cima' ? 'none' : '';
+    var leg = document.querySelector('.legenda-alt');
+    leg.style.display = (VISTA === 'cima' || t === 'uy') ? 'none' : '';
+    $('#mapa').setAttribute('aria-label', VCFG[t][VISTA === 'cima' ? 'ariaCima' : 'ariaLado']);
   };
   [].forEach.call(document.querySelectorAll('#vista button'), function(b){
     b.addEventListener('click', function(){ if (b.dataset.v !== VISTA) aplicarVista(b.dataset.v); });
   });
   aplicarVista(VISTA);
+
 
   /* ---------------- pontos de curiosidade ---------------- */
   function desenhaCurios(){
@@ -3208,7 +3390,7 @@ var AR_CURIOS = [
     setInterval(function(){
       t += 0.006;
       var u = (Math.sin(t) + 1) / 2;
-      var x = 300 + u * 680, y = 560 + u * 54 + Math.sin(t*11) * 3;
+      var x = 300 + u * 680, y = (VISTA === 'cima' ? 520 + u * 40 : 560 + u * 54) + Math.sin(t*11) * 3;
       v.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')');
     }, 40);
   })();
@@ -3221,7 +3403,8 @@ var AR_CURIOS = [
     setInterval(function(){
       t += 0.009;
       var u = (Math.sin(t) + 1) / 2;
-      var x = 812 + u * 152, y = 538 + Math.sin(t*9) * 3 + Math.sin(t*9) * 3;
+      var cima = VISTA === 'cima';
+      var x = cima ? 890 + u * 120 : 812 + u * 152, y = (cima ? 360 - u * 150 : 538) + Math.sin(t*9) * 6;
       f.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+') scale('+(f.dataset.e||1)+')');
     }, 40);
   })();

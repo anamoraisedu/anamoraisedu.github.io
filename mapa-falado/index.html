@@ -277,8 +277,10 @@
       { lugar:'Isla Negra', onde:'Parada 01 · 0 m', v:[['isla-negra-costa','O caminho até o mar',22]] },
       { lugar:'Viña Undurraga, Talagante', onde:'Parada 02 · 350 m', v:[
         ['undurraga-vinhedo','O vinhedo no inverno',7], ['undurraga-museu','O museu: cestos, cerâmica e tecidos',8]] },
-      { lugar:'Santiago', onde:'A cidade · 550 m', v:[['stgo-mercado','O MUT, o mercado de Tobalaba',14]] },
+      { lugar:'Santiago', onde:'A cidade · 550 m', v:[
+        ['stgo-ruas','Um passeio pelas ruas e pontos turísticos do centro',54], ['stgo-mercado','O MUT, o mercado de Tobalaba',14]] },
       { lugar:'Cerro Santa Lucía', onde:'Parada 04 · 629 m', v:[
+        ['cl-sl-passeio','Um passeio pelo Cerro Santa Lucía',95],
         ['cl-sl-gruta','As grutas de pedra, por dentro',4], ['cl-sl-feira','A feira de artesanato dentro do cerro',8],
         ['cl-sl-maqui','Maqui e placa em mapudungun',6], ['cl-sl-chupallas','Chupallas e tecidos no artesanato',9]] },
       { lugar:'Subindo a cordilheira', onde:'A caminho da neve', v:[
@@ -288,6 +290,7 @@
         ['vn-vista','A vista do alto de Valle Nevado',4], ['vn-teleferico','O teleférico subindo a montanha',9],
         ['vn-cavalos','Cavalos na neve',12], ['vn-rental','O aluguel de equipamento',7]] },
       { lugar:'El Colorado e Farellones', onde:'Parada 06 · 3.330 m', v:[
+        ['g21-farellones-colorado','Pela G-21 até Farellones e El Colorado',55],
         ['ec-pista','El Colorado, visto da pista',4], ['ec-restaurante','Do restaurante do parque',4], ['fa-vista','Farellones',5]] }
     ]},
     { id:'argentina', nome:'Argentina', sub:'Da cordilheira ao Río de la Plata.', grupos:[
@@ -323,7 +326,7 @@
       g.v.forEach(function(v){
         html += '<button class="rolo" type="button" id="'+v[0]+'" data-p="'+p.id+'" data-i="'+(i++)+'">'
           + '<span class="quadro"><img src="capas/'+v[0]+'.jpg" alt="" loading="lazy">'
-          + '<span class="tocar" aria-hidden="true">▶</span><span class="dur">0:'+(v[2]<10?'0':'')+v[2]+'</span></span>'
+          + '<span class="tocar" aria-hidden="true">▶</span><span class="dur">'+Math.floor(v[2]/60)+':'+(v[2]%60<10?'0':'')+(v[2]%60)+'</span></span>'
           + '<p>'+v[1]+'</p></button>';
       });
       html += '</div></div>';

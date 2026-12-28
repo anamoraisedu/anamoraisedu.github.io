@@ -424,6 +424,9 @@
   .mf-item{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:1.1rem 1.2rem}
   .mf-item b{display:block; font-family:"Fraunces"; font-weight:600; font-size:1.02rem; margin-bottom:.2rem; color:var(--honey-2)}
   .mf-item p{margin:0; font-size:.88rem; color:var(--ink-soft)}
+  a.mf-item{display:block; transition:border-color .2s var(--ease), transform .2s var(--ease)}
+  a.mf-item:hover,a.mf-item:focus-visible{border-color:var(--honey); transform:translateY(-2px)}
+  .mf-cta{margin-top:1.4rem}
 
   /* ---------- contato ---------- */
   .contato{position:relative; overflow:hidden}

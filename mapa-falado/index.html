@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Falado · vídeos — Ana Claudia Morais</title>
+<meta name="description" content="Mapa Falado: os vídeos que Ana Claudia Morais grava caminhando pelo Chile, pela Argentina e pelo Uruguai, lugar por lugar.">
+<link rel="canonical" href="https://anamorais.com.br/mapa-falado/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23E3A63A'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff8ea'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito+Sans:ital,wght@0,300..800;1,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .sub-link{color:var(--clay-2); font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .paises{display:flex; flex-wrap:wrap; gap:.6rem; margin:2rem 0 1.6rem}
+  .pais{font:inherit; cursor:pointer; text-align:left; background:var(--card); color:var(--ink);
+    border:2px solid var(--line); border-radius:20px; padding:.75rem 1.1rem; display:flex; flex-direction:column;
+    transition:border-color .2s var(--ease), transform .2s var(--ease)}
+  .pais b{font-family:"Fraunces",Georgia,serif; font-size:1.2rem; font-weight:600}
+  .pais small{color:var(--ink-soft); font-size:.82rem}
+  .pais:hover{transform:translateY(-2px)}
+  .pais[aria-selected="true"]{border-color:var(--clay); background:#fff}
+  .pais:focus-visible{outline:3px solid var(--honey); outline-offset:3px}
+  .painel[hidden]{display:none}
+  .painel > p.sub{color:var(--ink-soft); margin-bottom:1.4rem}
+  .lugar{margin-bottom:2.2rem}
+  .lugar-cab{display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .8rem; margin-bottom:.9rem;
+    border-bottom:2px dashed var(--line); padding-bottom:.5rem}
+  .lugar-cab h3{font-size:1.35rem}
+  .lugar-cab span{font-size:.82rem; font-weight:700; color:var(--sage-2); letter-spacing:.03em}
+  .rolos{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:1rem}
+  .rolo{font:inherit; color:inherit; cursor:pointer; text-align:left; background:none; border:0; padding:0}
+  .rolo .quadro{position:relative; display:block; aspect-ratio:9/16; border-radius:18px; overflow:hidden;
+    background:var(--paper-2); box-shadow:var(--shadow-sm); transition:transform .25s var(--ease), box-shadow .25s var(--ease)}
+  .rolo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .rolo .tocar{position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%;
+    background:rgba(255,253,247,.92); color:var(--clay); display:grid; place-items:center; font-size:1.1rem; padding-left:3px;
+    box-shadow:0 6px 18px -6px rgba(0,0,0,.4); transition:transform .25s var(--ease)}
+  .rolo .dur{position:absolute; right:.55rem; bottom:.55rem; background:rgba(44,33,20,.72); color:#fff;
+    font-size:.72rem; font-weight:700; border-radius:100px; padding:.1rem .5rem}
+  .rolo p{font-size:.9rem; line-height:1.35; margin-top:.55rem; font-weight:600}
+  .rolo:hover .quadro{transform:translateY(-3px); box-shadow:var(--shadow)}
+  .rolo:hover .tocar{transform:scale(1.08)}
+  .rolo:focus-visible{outline:none}
+  .rolo:focus-visible .quadro{outline:3px solid var(--honey); outline-offset:3px}
+  .breve-pais{background:var(--card); border:2px dashed var(--line); border-radius:22px; padding:2rem 1.4rem;
+    text-align:center; color:var(--ink-soft)}
+  .player{border:0; padding:0; background:transparent; max-width:none; max-height:none; width:100%; height:100%; color:#fff}
+  .player::backdrop{background:rgba(24,17,9,.88)}
+  .player[open]{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem}
+  .player-palco{display:flex; align-items:center; gap:.8rem; max-width:100%}
+  .player video{max-height:78vh; max-width:min(92vw,900px); border-radius:16px; background:#000}
+  .player-nav{font:inherit; font-size:2rem; line-height:1; width:48px; height:48px; border-radius:50%; border:0; cursor:pointer;
+    background:rgba(255,255,255,.14); color:#fff; flex:none}
+  .player-nav:hover,.player-nav:focus-visible{background:rgba(255,255,255,.3)}
+  .player-nav[hidden]{visibility:hidden; display:block}
+  .player-leg{font-family:"Fraunces",Georgia,serif; font-size:1.15rem; text-align:center; padding:0 1rem}
+  .player-onde{font-size:.85rem; opacity:.75; text-align:center}
+  .player-x{position:fixed; top:1rem; right:1rem; width:46px; height:46px; border-radius:50%; border:0; cursor:pointer;
+    font-size:1.8rem; line-height:1; background:rgba(255,255,255,.14); color:#fff}
+  .player-x:hover,.player-x:focus-visible{background:rgba(255,255,255,.3)}
+  @media (max-width:620px){
+    .rolos{grid-template-columns:repeat(2,1fr)}
+    .player-nav{position:fixed; bottom:1.2rem; width:44px; height:44px}
+    #pAnt{left:1.2rem} #pProx{right:1.2rem}
+  }
+</style>
+<script>
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.documentElement.classList.add('anim');
+  }
+</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Ana Claudia Morais — início">
+      <span class="mono" aria-hidden="true">A</span>
+      <span>Ana Claudia Morais<small>Pedagoga · Unicamp</small></span>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Navegação principal">
+      <div class="tem-sub">
+        <a href="/#servicos" class="pai" aria-haspopup="true" aria-expanded="false">Serviços <span class="ch">▾</span></a>
+        <div class="sub" role="menu">
+          <a href="/#servicos" role="menuitem"><b>Atendimento online</b><small>crianças, adolescentes e famílias</small></a>
+          <a href="/#servicos" role="menuitem"><b>Aulas de reforço</b><small>Educação Infantil ao 5º ano</small></a>
+          <a href="/#servicos" role="menuitem"><b>Acolhimento</b><small>TEA, dislexia e escuta</small></a>
+          <a href="/#trilhas" role="menuitem"><b>Trilhas de Aprendizagem</b><small>para escolas e empresas</small></a>
+        </div>
+      </div>
+      <div class="tem-sub">
+        <a href="/#trilhas" class="pai" aria-haspopup="true" aria-expanded="false">Trilhas <span class="ch">▾</span></a>
+        <div class="sub" role="menu">
+          <a href="/aulas-mf7k2x/" role="menuitem" class="destaque"><b>Acessar a Trilha América do Sul ↗</b><small>27 aulas · acesso livre, no navegador</small></a>
+          <a href="/#trilhas" role="menuitem"><b>Como funciona</b><small>o método, e como adapto ao seu conteúdo</small></a>
+        </div>
+      </div>
+      <a href="/mapa-falado/">Mapa Falado</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/trabalhos/">Trabalhos</a>
+      <a href="/#perguntas">Perguntas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn desktop" href="https://wa.me/5519994139785?text=Ol%C3%A1%2C%20Ana%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20atendimentos.%20%F0%9F%98%8A%0A%0A%E2%80%A2%20Servi%C3%A7o%20de%20interesse%3A%20%0A%E2%80%A2%20Estudante%20%28idade%20e%20ano%20escolar%29%3A%20%0A%E2%80%A2%20O%20que%20estamos%20buscando%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.9 1.13-.17.19-.33.22-.62.07-.29-.15-1.22-.45-2.33-1.43-.86-.77-1.44-1.72-1.6-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.38s1.02 2.76 1.17 2.95c.15.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.38A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.6 0-3.1-.43-4.38-1.18l-.31-.18-3.12.82.83-3.04-.2-.32A8.16 8.16 0 0 1 3.8 12 8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Agendar conversa
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section mf-topo" style="padding-top:clamp(2.4rem,6vw,4rem)">
+  <div class="wrap">
+    <div class="section-head">
+      <a class="voltar" href="/">← Voltar ao início</a>
+      <span class="eyebrow" data-reveal>Mapa Falado</span>
+      <h2 data-reveal>Caminhando pela<br>América do Sul.</h2>
+      <p class="lead" data-reveal>Os vídeos que gravo andando pelos lugares da série, país por país. As fotografias e as aulas ficam na <a class="sub-link" href="/aulas-mf7k2x/">Trilha América do Sul</a>; aqui fica o caminho em movimento.</p>
+    </div>
+
+    <div class="paises" role="tablist" aria-label="Escolha o país" id="paises"></div>
+    <div id="paineis"></div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="player" id="player" aria-label="Vídeo">
+  <div class="player-palco">
+    <button class="player-nav" type="button" id="pAnt" aria-label="Vídeo anterior">‹</button>
+    <video id="pVideo" controls playsinline></video>
+    <button class="player-nav" type="button" id="pProx" aria-label="Próximo vídeo">›</button>
+  </div>
+  <p class="player-leg" id="pLeg"></p>
+  <p class="player-onde" id="pOnde"></p>
+  <button class="player-x" type="button" id="pX" aria-label="Fechar" autofocus>×</button>
+</dialog>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot">
+    <a href="/" class="brand">
+      <span class="mono" aria-hidden="true">A</span>
+      <span>Ana Claudia Morais<small>Pedagoga · Educação com acolhimento</small></span>
+    </a>
+    <nav class="foot-links" aria-label="Rodapé">
+      <a href="/#servicos">Serviços</a>
+      <a href="/#trilhas">Trilhas</a>
+      <a href="/mapa-falado/">Mapa Falado</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/trabalhos/">Trabalhos</a>
+      <a href="/#perguntas">Perguntas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <p class="foot-note">© <span id="year">2026</span> Ana Claudia Morais Alves · Itatiba–SP</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/5519994139785?text=Ol%C3%A1%2C%20Ana%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20atendimentos.%20%F0%9F%98%8A%0A%0A%E2%80%A2%20Servi%C3%A7o%20de%20interesse%3A%20%0A%E2%80%A2%20Estudante%20%28idade%20e%20ano%20escolar%29%3A%20%0A%E2%80%A2%20O%20que%20estamos%20buscando%3A%20" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.25-1.38A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.6 0-3.1-.43-4.38-1.18l-.31-.18-3.12.82.83-3.04-.2-.32A8.16 8.16 0 0 1 3.8 12 8.2 8.2 0 1 1 12 20.2zm5.5-5.8c-.3-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.9 1.13-.17.19-.33.22-.62.07-.29-.15-1.22-.45-2.33-1.43-.86-.77-1.44-1.72-1.6-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.38s1.02 2.76 1.17 2.95c.15.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.69.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34z"/></svg>
+</a>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---- year ---- */
+  var yEl = document.getElementById('year');
+  if (yEl) yEl.textContent = new Date().getFullYear();
+
+  /* ---- nav: scrolled state + mobile toggle ---- */
+  var nav = document.getElementById('nav');
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('menu');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 20); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  if (toggle){
+    toggle.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){ menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+    });
+  }
+
+  /* ---- floating WhatsApp after some scroll ---- */
+  var wa = document.getElementById('waFloat');
+  var waToggle = function(){ if(wa) wa.classList.toggle('show', window.scrollY > 560); };
+  waToggle(); window.addEventListener('scroll', waToggle, {passive:true});
+
+  /* Fail-safe: if GSAP didn't load for any reason, reveal all content
+     (which is hidden only under the .anim class) and stop here. */
+  var docEl = document.documentElement;
+  if (typeof gsap === 'undefined') { docEl.classList.remove('anim'); return; }
+  if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+  /* Apply frame-delta fully instead of clamping it. Prevents the hero timeline
+     from stalling (elements stuck hidden) if the tab loads in the background. */
+  gsap.ticker.lagSmoothing(0);
+
+  /* All motion lives inside matchMedia so prefers-reduced-motion users get a
+     fully visible, static page (elements are only hidden via CSS under .anim). */
+  var mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', function(){
+
+    /* ----- hero entrance ----- */
+    var tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
+    tl.set('.hero-title', { autoAlpha:1 })
+      .fromTo('.hero-title .line', { yPercent:115 }, { yPercent:0, duration:1, stagger:0.12 })
+      .fromTo('.u-word path', { strokeDashoffset:1 }, { strokeDashoffset:0, duration:0.9, ease:'power2.inOut' }, '-=0.4')
+      .fromTo('.hero [data-hero]:not(.photo-frame)', { autoAlpha:0, y:22 }, { autoAlpha:1, y:0, duration:0.8, stagger:0.12 }, '-=1')
+      .fromTo('.photo-frame', { autoAlpha:0, scale:0.92, y:24 }, { autoAlpha:1, scale:1, y:0, duration:1.1, ease:'power2.out' }, '-=1.1')
+      .fromTo('.chip-float', { autoAlpha:0, scale:0.6 }, { autoAlpha:1, scale:1, duration:0.6, stagger:0.12, ease:'back.out(1.7)' }, '-=0.5');
+
+    /* ----- gentle floating decor ----- */
+    gsap.utils.toArray('[data-float]').forEach(function(el, i){
+      gsap.to(el, {
+        y: (i % 2 ? 16 : -16),
+        x: (i % 3 ? 6 : -6),
+        rotation: (i % 2 ? 2 : -2),
+        duration: 3 + (i % 4) * 0.5,
+        ease:'sine.inOut', repeat:-1, yoyo:true, delay: i * 0.15
+      });
+    });
+
+    /* ----- single-element reveals ----- */
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.to(el, {
+        autoAlpha:1, y:0, duration:0.9, ease:'power3.out',
+        scrollTrigger:{ trigger:el, start:'top 86%' }
+      });
+    });
+
+    /* ----- staggered group reveals ----- */
+    gsap.utils.toArray('[data-stagger]').forEach(function(group){
+      gsap.to(group.querySelectorAll('[data-item]'), {
+        autoAlpha:1, y:0, duration:0.8, ease:'power3.out', stagger:0.12,
+        scrollTrigger:{ trigger:group, start:'top 82%' }
+      });
+    });
+
+    /* ----- count-up stats ----- */
+    gsap.utils.toArray('[data-count]').forEach(function(el){
+      var end = parseFloat(el.getAttribute('data-count'));
+      var suffix = el.getAttribute('data-suffix') || '';
+      el.textContent = '0' + suffix;
+      var obj = { v: 0 };
+      gsap.to(obj, {
+        v: end, duration:1.6, ease:'power1.out',
+        scrollTrigger:{ trigger:el, start:'top 90%', once:true },
+        onUpdate:function(){ el.textContent = Math.round(obj.v) + suffix; }
+      });
+    });
+
+    return function(){ /* matchMedia auto-reverts tweens & triggers */ };
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // [arquivo, legenda, segundos]
+  var SERIE = [
+    { id:'chile', nome:'Chile', sub:'Do mar de Isla Negra à neve de El Colorado.', grupos:[
+      { lugar:'Isla Negra', onde:'Parada 01 · 0 m', v:[['isla-negra-costa','O caminho até o mar',22]] },
+      { lugar:'Viña Undurraga, Talagante', onde:'Parada 02 · 350 m', v:[
+        ['undurraga-vinhedo','O vinhedo no inverno',7], ['undurraga-museu','O museu: cestos, cerâmica e tecidos',8]] },
+      { lugar:'Santiago', onde:'A cidade · 550 m', v:[['stgo-mercado','O MUT, o mercado de Tobalaba',14]] },
+      { lugar:'Cerro Santa Lucía', onde:'Parada 04 · 629 m', v:[
+        ['cl-sl-gruta','As grutas de pedra, por dentro',4], ['cl-sl-feira','A feira de artesanato dentro do cerro',8],
+        ['cl-sl-maqui','Maqui e placa em mapudungun',6], ['cl-sl-chupallas','Chupallas e tecidos no artesanato',9]] },
+      { lugar:'Subindo a cordilheira', onde:'A caminho da neve', v:[
+        ['sem-nome-7747','A estrada subindo a montanha',6], ['barnechea-por-do-sol','Pôr do sol em La Barnechea',5],
+        ['cord-sem-neve','A cordilheira sem neve, antes da nevasca',7]] },
+      { lugar:'Valle Nevado', onde:'Abre a temporada da Argentina · 3.025 m', v:[
+        ['vn-vista','A vista do alto de Valle Nevado',4], ['vn-teleferico','O teleférico subindo a montanha',9],
+        ['vn-cavalos','Cavalos na neve',12], ['vn-rental','O aluguel de equipamento',7]] },
+      { lugar:'El Colorado e Farellones', onde:'Parada 06 · 3.330 m', v:[
+        ['ec-pista','El Colorado, visto da pista',4], ['ec-restaurante','Do restaurante do parque',4], ['fa-vista','Farellones',5]] }
+    ]},
+    { id:'argentina', nome:'Argentina', sub:'Da cordilheira ao Río de la Plata.', grupos:[
+      { lugar:'Buenos Aires', onde:'Parada 5.2 · a cidade', v:[['ar-croque-madame','O restaurante Croque Madame',12]] }
+    ]},
+    { id:'uruguai', nome:'Uruguai', sub:'A costa, de Colonia a Punta del Este.', grupos:[],
+      breve:'Os vídeos do Uruguai ainda vão ser gravados. Quando chegarem, aparecem aqui.' }
+  ];
+
+  var $ = function(s){ return document.querySelector(s); };
+  var abas = $('#paises'), paineis = $('#paineis');
+  var LISTA = {};   // por país, a fila de vídeos para o anterior/próximo
+
+  SERIE.forEach(function(p){
+    var fila = [];
+    p.grupos.forEach(function(g){ g.v.forEach(function(v){ fila.push({f:v[0], t:v[1], s:v[2], onde:g.lugar+' · '+g.onde}); }); });
+    LISTA[p.id] = fila;
+    var n = fila.length;
+    var b = document.createElement('button');
+    b.className = 'pais'; b.type = 'button'; b.id = 'aba-'+p.id;
+    b.setAttribute('role','tab'); b.setAttribute('aria-controls','painel-'+p.id); b.dataset.p = p.id;
+    b.innerHTML = '<b>'+p.nome+'</b><small>'+(n ? n+(n>1?' vídeos':' vídeo') : 'em breve')+'</small>';
+    abas.appendChild(b);
+
+    var d = document.createElement('div');
+    d.className = 'painel'; d.id = 'painel-'+p.id;
+    d.setAttribute('role','tabpanel'); d.setAttribute('aria-labelledby','aba-'+p.id);
+    var html = '<p class="sub">'+p.sub+'</p>';
+    if (p.breve) html += '<div class="breve-pais">'+p.breve+'</div>';
+    var i = 0;
+    p.grupos.forEach(function(g){
+      html += '<div class="lugar"><div class="lugar-cab"><h3>'+g.lugar+'</h3><span>'+g.onde+'</span></div><div class="rolos">';
+      g.v.forEach(function(v){
+        html += '<button class="rolo" type="button" id="'+v[0]+'" data-p="'+p.id+'" data-i="'+(i++)+'">'
+          + '<span class="quadro"><img src="capas/'+v[0]+'.jpg" alt="" loading="lazy">'
+          + '<span class="tocar" aria-hidden="true">▶</span><span class="dur">0:'+(v[2]<10?'0':'')+v[2]+'</span></span>'
+          + '<p>'+v[1]+'</p></button>';
+      });
+      html += '</div></div>';
+    });
+    d.innerHTML = html;
+    paineis.appendChild(d);
+  });
+
+  function mostrar(id, foco){
+    SERIE.forEach(function(p){
+      var on = p.id === id;
+      var b = $('#aba-'+p.id);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      $('#painel-'+p.id).hidden = !on;
+    });
+    if (foco) $('#aba-'+id).focus();
+  }
+  abas.addEventListener('click', function(e){
+    var b = e.target.closest('.pais'); if (!b) return;
+    mostrar(b.dataset.p);
+    history.replaceState(null, '', '#'+b.dataset.p);
+  });
+  abas.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var ids = SERIE.map(function(p){ return p.id; });
+    var at = ids.indexOf(document.activeElement.dataset.p);
+    var nx = ids[(at + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length];
+    mostrar(nx, true);
+  });
+
+  /* o tocador */
+  var dlg = $('#player'), vid = $('#pVideo'), fila = [], pos = 0, origem = null;
+  function pintar(){
+    var v = fila[pos];
+    vid.src = 'videos/'+v.f+'.mp4';
+    vid.poster = 'capas/'+v.f+'.jpg';
+    $('#pLeg').textContent = v.t;
+    $('#pOnde').textContent = v.onde + (fila.length > 1 ? ' · '+(pos+1)+' de '+fila.length : '');
+    $('#pAnt').hidden = $('#pProx').hidden = fila.length < 2;
+    var p = vid.play(); if (p && p.catch) p.catch(function(){});
+  }
+  function tocar(pais, i, de){
+    fila = LISTA[pais]; pos = i; origem = de || null;
+    pintar();
+    if (!dlg.open) dlg.showModal();
+  }
+  paineis.addEventListener('click', function(e){
+    var r = e.target.closest('.rolo'); if (!r) return;
+    tocar(r.dataset.p, +r.dataset.i, r);
+  });
+  $('#pAnt').addEventListener('click', function(){ pos = (pos + fila.length - 1) % fila.length; pintar(); });
+  $('#pProx').addEventListener('click', function(){ pos = (pos + 1) % fila.length; pintar(); });
+  $('#pX').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', function(e){
+    if (e.target === vid) return;
+    if (e.key === 'ArrowRight') $('#pProx').click();
+    if (e.key === 'ArrowLeft') $('#pAnt').click();
+  });
+  dlg.addEventListener('close', function(){
+    vid.pause(); vid.removeAttribute('src'); vid.load();
+    if (origem) origem.focus();
+  });
+
+  /* o endereço pode apontar um país (#argentina) ou um vídeo (#vn-vista) */
+  var alvo = decodeURIComponent(location.hash.slice(1));
+  var rolo = alvo && document.getElementById(alvo);
+  if (rolo && rolo.classList.contains('rolo')){
+    mostrar(rolo.dataset.p);
+    rolo.scrollIntoView({block:'center', behavior:'instant'});
+    tocar(rolo.dataset.p, +rolo.dataset.i, rolo);
+  } else {
+    mostrar(LISTA[alvo] ? alvo : 'chile');
+  }
+})();
+</script>
+
+
+</body>
+</html>

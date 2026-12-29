@@ -207,7 +207,8 @@
 
   /* ---------- serviços ---------- */
   .servicos{background:var(--paper-2); border-block:1px solid var(--line)}
-  .servicos .cards{grid-template-columns:1fr 1fr}
+  .servicos .cards{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:980px){ .servicos .cards{grid-template-columns:1fr 1fr} }
   @media (max-width:760px){ .servicos .cards{grid-template-columns:1fr} }
   .midia .cards{grid-template-columns:repeat(3,1fr)}
   @media (max-width:980px){ .midia .cards{grid-template-columns:1fr 1fr} }
@@ -389,6 +390,7 @@
   .trilhas .lead{color:#B8D2E6}
   .tr-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(1.6rem,4vw,3rem); align-items:center}
   @media (max-width:860px){ .tr-grid{grid-template-columns:1fr} }
+  .tr-grid.so-demo{grid-template-columns:1fr; max-width:560px}
   .tr-passos{display:grid; gap:.9rem; margin:0 0 1.8rem; padding:0; list-style:none}
   .tr-passos li{display:flex; gap:.9rem; align-items:flex-start; color:#C6DCEC; font-weight:600; font-size:.97rem; line-height:1.55}
   .tr-passos b{flex:none; width:30px;height:30px;border-radius:11px; background:rgba(255,255,255,.1);
